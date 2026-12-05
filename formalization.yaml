@@ -8,15 +8,26 @@ project:
   description: >-
     For every finite field F_q, including characteristic two, the Carlitz
     exponential value e_C(1) = sum_h 1/D_h and the Carlitz period pi-tilde are
-    algebraically independent over F_q(theta). The values lie in the completion
-    F_q((1/theta)) at infinity. The period is given by its product normalization
-    pi-tilde = theta * (-theta)^(1/(q-1)) / prod_{h>=1} (1 - theta^(1-q^h)). The
-    case q = 2, outside the scope of Denis's 1995 theorem for q >= 3, had remained
-    open for about thirty years. The proof formalizes a simultaneous cancellation argument: a weighted block Moore
-    determinant cancels factorial tails and period coefficients together, and the
-    resulting auxiliary value has an exponentially large valuation, against a
-    quadratically bounded denominator. Transcendence of e_C(1) and of the period
-    product are proved along the way.
+    algebraically independent over k = F_q(theta). The values e_C(1) and
+    H = prod_{h>=1} (1 - theta^(1-q^h)) lie in the Laurent-series completion
+    F_q((1/theta)) at infinity, into which k embeds by theta -> theta, and they are
+    proved algebraically independent over k there. The period is given by its
+    product normalization pi-tilde = theta * rho / H with rho^(q-1) = -theta; for
+    q > 2 this root, and hence the period, lies outside F_q((1/theta)). The period
+    result is therefore stated in any field E containing a chosen root rho, with a
+    k-algebra map j from F_q((1/theta)) to E: the images j(e_C(1)) and
+    -rho^q / j(H) = theta * rho / j(H) are algebraically independent over k.
+    Denis proved the algebraic independence for q >= 3 (Acta Arith. 69 (1995),
+    Corollaire 2(a)) and noted in 1997 that his method does not reach q = 2
+    (J. Number Theory 66, p. 185). The literature search documented in the README
+    found no later proof of the case q = 2; priority beyond that search is not
+    established. The proof is uniform in q. A relation of least degree in H is
+    reduced to an affine q-linear one; a weighted block Moore determinant cancels
+    the low period coefficients and the early factorial errors paired with them,
+    and the remaining mixed terms are bounded strictly below the first surviving
+    period term, so the auxiliary value has exponentially large valuation against
+    a quadratically bounded denominator. The transcendence of e_C(1) and of H is
+    proved along the way.
   authors:
     - "Aleksandar Todorov"
   license: "Apache-2.0"
@@ -33,21 +44,38 @@ classification:
     - "03B35"   # Mechanization of proofs and logical operations
 
 sources:
-  - title: "Informal proof of the algebraic independence of e_C(1) and the Carlitz period by simultaneous cancellation"
+  - title: "Informal proof of the algebraic independence of e_C(1) and the Carlitz period for all q, by simultaneous cancellation"
     authors:
       - "Aleksandar Todorov"
     contributors:
       - name: "ChatGPT (GPT-6.2)"
         role: "AI assistance in developing the informal proof"
-    type: "original-proof"
-    relationship: "other"
-    note: "Original informal proof formalized here; implementation deviations are listed under fidelity.divergences."
+    type: "other"
+    relationship: "formalizes"
+    note: >-
+      Unpublished informal proof, formalized here. It is uniform in q: it never
+      uses two distinct nonzero constants of F_q, only Frobenius and linear
+      algebra over F_q (Moore determinants), so q = 2 is treated exactly like
+      q >= 3. For q = 2 the result is new as far as the literature search in the
+      README found; for q >= 3 it is an independent proof of Denis's theorem.
+      Implementation deviations are listed under fidelity.divergences.
   - title: "Indépendance algébrique et exponentielle de Carlitz"
     authors: ["Laurent Denis"]
     type: "paper"
-    location: "Acta Arith. 69 (1995), 75-89"
+    location: "Acta Arith. 69 (1995), 75-89, Corollaire 2(a)"
+    relationship: "independently-proves"
+    note: >-
+      Scoped to q >= 3: Denis proves the algebraic independence of e_C(1) and the
+      Carlitz period over F_q(theta) for q >= 3, and the formalized result
+      reproves this case by a different, uniform argument. His method needs two
+      distinct nonzero constants in F_q and does not cover q = 2, which this
+      formalization adds.
+  - title: "Indépendance algébrique en caractéristique deux"
+    authors: ["Laurent Denis"]
+    type: "paper"
+    location: "J. Number Theory 66 (1997), 183-200, p. 185"
     relationship: "background"
-    note: "Algebraic independence of e_C(1) and the Carlitz period for q >= 3."
+    note: "States that e_C(1) and the period are algebraically independent except possibly for q = 2, which his method does not reach."
   - title: "Irrationalité de valeurs associées à l'exponentielle de Carlitz"
     authors: ["Laurent Denis"]
     type: "paper"
@@ -59,7 +87,7 @@ sources:
     type: "paper"
     location: "J. Théor. Nombres Bordeaux 29 (2017), 845-873"
     relationship: "background"
-    note: "Survey of the Denis-Schanuel conjecture; product formula for the Carlitz period."
+    note: "Survey of the Denis-Schanuel conjecture; records the independence of e_C(1) and the period only for q >= 3; product formula for the Carlitz period."
   - title: "Basic Structures of Function Field Arithmetic"
     authors: ["David Goss"]
     type: "book"

@@ -9,8 +9,9 @@ Over the function field `k = F_q(θ)`, the **Carlitz exponential value**
 `e_C(1) = ∑_{h ≥ 0} 1/D_h` and the **Carlitz period** `π̃` are the analogues of the
 numbers `e` and `2πi`. Whether `e` and `π` are algebraically independent is a famous
 open problem. In the function field setting, Denis proved in 1995 that `e_C(1)` and
-`π̃` are algebraically independent whenever `q ≥ 3`. To our knowledge, the case `q = 2`
-has remained open since then.
+`π̃` are algebraically independent whenever `q ≥ 3`; in 1997 he noted that his method
+does not reach `q = 2`. Our literature search (see the README) found no later proof of
+that case.
 
 This project contains a complete, machine-checked proof in
 [Lean 4](https://lean-lang.org) and [Mathlib](https://github.com/leanprover-community/mathlib4)
