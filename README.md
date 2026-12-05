@@ -152,7 +152,7 @@ lake env lean scripts/PrintAxioms.lean   # prints the axioms of the main theorem
 
 ## Authorship and use of AI
 
-* **Aleksandar Todorov**, together with ChatGPT (GPT-6.2), developed the mathematical proof and designed the formalization programme and directed its execution.
+* **Aleksandar Todorov** ([ORCID 0009-0004-3669-7521](https://orcid.org/0009-0004-3669-7521)), together with ChatGPT (GPT-6.2), developed the mathematical proof and designed the formalization programme and directed its execution.
 * The Lean code was written by AI agents under his direction:
   * **Claude Code** (Anthropic, Claude Opus 5.5) integrated the component lemmas
     and wrote the complete assembly of the proof (`Assembly/`): the cancellation
