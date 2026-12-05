@@ -402,6 +402,13 @@ noncomputable section
 
 variable {F : Type*} [Field F] [Fintype F]
 
+-- Lean caches the auxiliary lemmas it creates for proofs nested in definitions, so
+-- within one file a later definition reuses an earlier lemma, while in the
+-- multi-file development each module creates its own. Clearing this elaboration
+-- cache (it adds no declarations) makes the next definition elaborate exactly as in
+-- the development, so Comparator sees identical definition bodies.
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
+
 /-- The canonical scalar action of the rational-function field on its
 Laurent-series completion. -/
 @[instance_reducible]
@@ -420,6 +427,13 @@ variable {F : Type*} [Field F] [Fintype F]
 variable {E : Type*} [Field E] [Algebra (k F) E]
 
 local instance fundamentalPeriodFractionAlgebra : Algebra (k F) (KInf F) := fractionAlgebra
+
+-- Lean caches the auxiliary lemmas it creates for proofs nested in definitions, so
+-- within one file a later definition reuses an earlier lemma, while in the
+-- multi-file development each module creates its own. Clearing this elaboration
+-- cache (it adds no declarations) makes the next definition elaborate exactly as in
+-- the development, so Comparator sees identical definition bodies.
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
 
 /-- The Carlitz period in its standard product normalization, for the chosen
 `(q-1)`st root of `-θ` in the coefficient field. -/
