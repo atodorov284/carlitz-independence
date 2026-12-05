@@ -131,6 +131,15 @@ The same argument with constant coefficients proves the transcendence of the per
 The development was first checked in the authors' research environment, including
 a full replay of every declaration from an empty kernel, Mathlib included.
 
+## Statement file
+
+[`Challenge.lean`](Challenge.lean) is a self-contained statement of the main theorems.
+It imports only Mathlib and restates every definition the theorems use. Lean's
+`lake comparator` checks that the development, imported through
+[`Solution.lean`](Solution.lean), proves exactly these statements with the permitted
+axioms ([`comparator.json`](comparator.json)). The *Palomar checks* workflow runs this
+on GitHub Actions; locally it needs Linux with `bwrap` (`scripts/verify-comparator.sh`).
+
 ## Reproducing
 
 ```bash

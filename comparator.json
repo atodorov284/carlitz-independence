@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Carlitz.algebraicIndependent_expOne_H",
+    "Carlitz.algebraicIndependent_expOne_fundamentalPeriod"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
