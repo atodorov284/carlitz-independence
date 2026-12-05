@@ -14,7 +14,8 @@ authors:
   - given-names: Aleksandar
     family-names: Todorov
     orcid: "https://orcid.org/0009-0004-3669-7521"
-version: "0.1.0-pre"
+version: "0.1.0"
+date-released: "2026-12-05"
 license: Apache-2.0
 repository-code: "https://github.com/atodorov284/carlitz-independence"
 url: "https://github.com/atodorov284/carlitz-independence"

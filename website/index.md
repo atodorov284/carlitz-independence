@@ -28,5 +28,4 @@ no `sorry` and uses only Lean's standard axioms (`propext`, `Classical.choice`,
 
 * [Source code, theorem statements and reproduction instructions](https://github.com/atodorov284/carlitz-independence)
 
-*Author: Aleksandar Todorov ([ORCID](https://orcid.org/0009-0004-3669-7521)). The Lean code was written under his direction by AI
-agents: Claude Code (Claude Opus 5.5), OpenAI Codex (GPT-6.2) and Seaglass (opencode).*
+*Author: Aleksandar Todorov*
