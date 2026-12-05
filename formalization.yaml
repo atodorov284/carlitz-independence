@@ -131,5 +131,8 @@ fidelity:
     linearization over k[H].
 
 review:
-  # To be completed at submission: Palomar asks who reviewed the statements and how.
-  status: "TODO: describe the review performed (reviewers, scope)"
+  status: "agent-reviewed"
+  notes: >-
+    The Lean statements and the definitions they depend on were checked against the
+    informal proof by AI agents working independently of the agents that wrote the
+    formalization. No human review independent of the author has been performed.
