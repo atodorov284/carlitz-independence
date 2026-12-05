@@ -139,6 +139,8 @@ It imports only Mathlib and restates every definition the theorems use. Lean's
 [`Solution.lean`](Solution.lean), proves exactly these statements with the permitted
 axioms ([`comparator.json`](comparator.json)). The *Palomar checks* workflow runs this
 on GitHub Actions; locally it needs Linux with `bwrap` (`scripts/verify-comparator.sh`).
+On any system, `scripts/check-challenge.sh` performs the same comparison of
+definitions and statements in a few seconds.
 
 ## Reproducing
 

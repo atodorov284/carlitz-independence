@@ -7,3 +7,9 @@ copied unchanged from the Palomar starter repository
 the way the registry does: Lean source rules, metadata, and `lake comparator` (which
 needs Linux with `bwrap`), which checks that `Solution.lean` proves exactly the
 statements of `Challenge.lean`.
+
+`check-challenge.sh` is ours: a fast local stand-in for the Comparator comparison
+that also runs on macOS. After `lake build Challenge Solution` it checks, in a few
+seconds, that every project constant the compared theorems depend on has the same
+type and value in `Challenge` and `Solution`. The sandboxed Comparator run on
+GitHub Actions remains the authoritative check.
