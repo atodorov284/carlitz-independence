@@ -8,7 +8,7 @@ public import Mathlib.Tactic
 /-!
 # Cofactor row isolation
 
-Note 15, §7.  For a finite square matrix `A` over a commutative ring with one
+the informal proof, §7.  For a finite square matrix `A` over a commutative ring with one
 row `i` deleted, the signed minors
 
 `C_{i,j} = (-1)^{i+j} · det(A without row i, without column j)`

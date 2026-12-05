@@ -9,7 +9,7 @@ public import CarlitzIndependence.Cancellation.PeriodRows
 
 Every low period coefficient and every early exponential coefficient of the
 auxiliary value is an `F`-linear combination of non-target rows, so its
-pairing with the cofactor vector vanishes (Note 15, §8). The two block
+pairing with the cofactor vector vanishes (the informal proof, §8). The two block
 families entering Lemma 2 are `F`-linearly independent: the period block by
 Lemma 1 and the first surviving coefficient, the exponential blocks because
 `H` is transcendental (or because there are no exponential rows).

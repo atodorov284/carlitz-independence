@@ -12,10 +12,11 @@ abstract: >-
 authors:
   - given-names: Aleksandar
     family-names: Todorov
-    # orcid: "https://orcid.org/0000-0000-0000-0000"   # TODO: optional
+  - name: "Claude Code (Anthropic, Claude Opus 5.5)"
 version: "0.1.0-pre"
 license: Apache-2.0
-repository-code: "TODO: https://github.com/<owner>/carlitz-independence"
+repository-code: "https://github.com/atodorov284/carlitz-independence"
+url: "https://github.com/atodorov284/carlitz-independence"
 keywords:
   - Lean 4
   - Mathlib

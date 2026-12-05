@@ -31,11 +31,14 @@ determined up to `F_q^×`, and is the analogue of `2πi`. The values `e_C(1)` an
 are thus the function field analogues of `e` and `2πi`.
 
 Their individual transcendence over `k` goes back to Wade (1941). Denis proved in
-1995 that `e_C(1)` and `π̃` are algebraically independent over `k` whenever `q ≥ 3`.
-His argument needs two distinct nonzero constants in `F_q`, so it does not cover
-`q = 2`. In 1997 Denis established the *linear* independence of `1`, `e_C(1)` and a
-normalized period over `F_2(θ)`, which left polynomial relations of higher degree
-unresolved. The pair `(1, π̃)` lies outside the two known cases of the Denis–Schanuel
+1995 that `e_C(1)` and `π̃` are algebraically independent over `k` whenever `q ≥ 3`
+(Acta Arith. 69, Corollaire 2(a)). His argument needs two distinct nonzero constants
+in `F_q`, so it does not cover `q = 2`. In 1997 Denis established the *linear*
+independence of `1`, `e_C(1)` and a normalized period over `F_2(θ)`, which left
+polynomial relations of higher degree unresolved. To our knowledge, the algebraic
+independence over `F_2(θ)` has remained open since then, for about thirty years.
+Pellarin's 2017 survey of the Carlitz analogue of Schanuel's conjecture still
+records the result only for `q ≥ 3`. The pair `(1, π̃)` lies outside the two known cases of the Denis–Schanuel
 conjecture. Those are Thiery's Lindemann–Weierstrass theorem for algebraic
 arguments, and Papanikolas's theorem, building on Anderson–Brownawell–Papanikolas,
 for arguments with algebraic exponential values.
@@ -134,7 +137,7 @@ a full replay of every declaration from an empty kernel, Mathlib included.
 ## Reproducing
 
 ```bash
-git clone <this repository> && cd carlitz-independence
+git clone https://github.com/atodorov284/carlitz-independence && cd carlitz-independence
 lake exe cache get                       # Mathlib build cache for the pinned revision
 lake build
 lake env lean scripts/PrintAxioms.lean   # prints the axioms of the main theorems
@@ -160,10 +163,8 @@ lake env lean scripts/PrintAxioms.lean   # prints the axioms of the main theorem
     and wrote the complete assembly of the proof (`Assembly/`): the cancellation
     engine, the transcendence of `H`, the linearization, the main theorems, and
     this repository's packaging.
-  * **OpenAI Codex agents** wrote most of the foundation and component modules.
-    **TODO: confirm and name the model(s).**
-  * A third agent ("seaglass") contributed component lemmas.
-    **TODO: name the system and model, or omit.**
+  * **OpenAI Codex** (GPT-6.2) wrote most of the foundation and component modules.
+  * **Seaglass**, an agent run through opencode, contributed component lemmas.
 * The Lean kernel checks every proof. The correspondence between the Lean
   statements and the mathematics has so far been checked by the developers only.
 

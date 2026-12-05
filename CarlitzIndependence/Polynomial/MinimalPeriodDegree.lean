@@ -9,7 +9,7 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 /-!
 # Minimal period-degree lemma
 
-Note 15, §3 (Lemma 1).  Suppose `H ≠ 0` in a commutative `k`-algebra `A`
+the informal proof, §3 (Lemma 1).  Suppose `H ≠ 0` in a commutative `k`-algebra `A`
 without zero divisors, and a nonzero affine `q`-linearized relation
 `P = ∑_b S_b X^b`, `P(e,H)=0`, has least `H`-degree `B`.  For `u_b = S_b(e)·H^b`,
 the positive-degree terms `{u_b : b ∈ I₊}` are `k`-linearly independent: a

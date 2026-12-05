@@ -70,7 +70,7 @@ theorem periodCoeff_eq_of_lt (N b l : ℕ) (hl : l < q F ^ N) :
       (periodTrunc_coeff_stable (l + 1) _ b l (le_max_left _ _) hl').symm
     _ = _ := periodTrunc_coeff_stable N _ b l (le_max_right _ _) hl
 
-/-- Note 15, (3): `deg_U f_{b,l} ≤ b (1 + ⌊log_q l⌋)`. Only the factors with
+/-- The informal proof, (3): `deg_U f_{b,l} ≤ b (1 + ⌊log_q l⌋)`. Only the factors with
 index at most `⌊log_q l⌋` reach `t^l`. The bound also holds at `l = 0`. -/
 theorem periodCoeff_natDegree_le_log (b l : ℕ) :
     (periodCoeff F b l).natDegree ≤ b * (1 + Nat.log (q F) l) := by
@@ -252,7 +252,7 @@ theorem periodCoeff_exceeds_at_prefix_top (b L : ℕ) (hb : 0 < b) :
   exact ((Nat.lt_succ_self L).trans_le (by simpa using Nat.mul_le_mul_right (L + 1) hb)).trans_le h
 
 /-- The first index exceeding `L` among the selected positive period powers
-is between the two explicit bounds of Note 15, §5. -/
+is between the two explicit bounds of the informal proof, §5. -/
 theorem exists_first_period_survivor (powers : Finset ℕ) (B L : ℕ)
     (hB : B ∈ powers) (hBpos : 0 < B) (hmax : ∀ b ∈ powers, b ≤ B) :
     ∃ ν : ℕ, q F ^ (L / B) ≤ ν ∧

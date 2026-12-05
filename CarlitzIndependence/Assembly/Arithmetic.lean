@@ -5,7 +5,7 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
-/-! # Elementary growth estimates for the Note 15 assembly
+/-! # Elementary growth estimates for the main argument
 
 The cutoff `L` is chosen so that an exponential lower bound for the first
 surviving period index beats a quadratic denominator count, and the scale

@@ -1,5 +1,6 @@
-# DRAFT metadata for the Palomar registry (formalization.yaml v0.4).
-# Every value starting with "TODO" must be replaced by the maintainer before submission.
+# Metadata for the Palomar registry (formalization.yaml v0.4).
+# Palomar admits only humans in project.authors and project.responsible_maintainers;
+# the AI systems that wrote the Lean code are credited under automation.methods.
 version: "v0.4"
 
 project:
@@ -10,7 +11,8 @@ project:
     algebraically independent over F_q(theta). The values lie in the completion
     F_q((1/theta)) at infinity. The period is given by its product normalization
     pi-tilde = theta * (-theta)^(1/(q-1)) / prod_{h>=1} (1 - theta^(1-q^h)). The
-    proof formalizes a simultaneous cancellation argument: a weighted block Moore
+    case q = 2, outside the scope of Denis's 1995 theorem for q >= 3, had remained
+    open for about thirty years. The proof formalizes a simultaneous cancellation argument: a weighted block Moore
     determinant cancels factorial tails and period coefficients together, and the
     resulting auxiliary value has an exponentially large valuation, against a
     quadratically bounded denominator. Transcendence of e_C(1) and of the period
@@ -102,15 +104,18 @@ automation:
         (Assembly/, 12 modules), under human direction.
     - method: "agent"
       models:
-        - "TODO: OpenAI Codex model(s)"
-      framework: "Codex"
-      prompting_notes: "Foundation and component modules. TODO: confirm."
+        - "GPT-6.2 (OpenAI)"
+      framework: "OpenAI Codex"
+      prompting_notes: "Foundation and component modules, under human direction."
     - method: "agent"
       models:
-        - "TODO: system and model behind the 'seaglass' agent"
-      framework: "TODO"
-      prompting_notes: "Component lemmas in five modules."
-  notes: "TODO: wall time and spend if they are to be reported."
+        - "unrecorded"
+      framework: "opencode (agent 'Seaglass')"
+      prompting_notes: "Component lemmas in five modules, under human direction."
+  notes: >-
+    The informal proof was developed by Aleksandar Todorov with contributions from
+    ChatGPT (GPT-6.2). All Lean code was written by the agents listed above and
+    checked by the Lean kernel.
 
 fidelity:
   divergences: >-

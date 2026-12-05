@@ -8,7 +8,7 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 
 /-! # Aligned Carlitz exponential tails
 
-In Note 15, §4, the aligned tail starts at factorial index `n + 1`.
+In the informal proof, §4, the aligned tail starts at factorial index `n + 1`.
 Since `E N` sums indices below `N`, taking the `q ^ r` power of
 the tail after `E (n - r + 1)` gives exactly that starting index.
 -/
@@ -115,7 +115,7 @@ theorem alignedExpTail_tsum (n r : ℕ) (hr : r ≤ n) :
   (hasSum_alignedExpTail (F := F) n r hr).tsum_eq.symm
 
 /-- Every Frobenius-aligned prefix can be written over the single
-denominator `D_n`, as in Note 15, §4. -/
+denominator `D_n`, as in the informal proof, §4. -/
 theorem exists_polynomial_E_pow_common (n r : ℕ) (hr : r ≤ n) :
     ∃ P : A F, E (F := F) (n - r + 1) ^ (q F ^ r) =
       polynomialMap P / polynomialMap (D (Fq := F) n) := by

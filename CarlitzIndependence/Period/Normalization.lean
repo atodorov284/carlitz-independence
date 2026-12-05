@@ -8,11 +8,11 @@ public import Mathlib.Data.Fin.VecNotation
 /-!
 # Algebraic period normalization
 
-Note 15, §2.  If `Ha = c ≠ 0` with `c` algebraic over the base field `k`, then
+the informal proof, §2.  If `Ha = c ≠ 0` with `c` algebraic over the base field `k`, then
 `a = c·H⁻¹`, `H = c·a⁻¹`, and `a ≠ 0`, `H ≠ 0`.  Over `k(c)` the two values generate the same field.
 Algebraic independence of `(x,H)` over `k` is equivalent to that of `(x,a)`.
 Treat `a` as a field element; the identification of `a` with the standard
-Carlitz period is left to C23.
+Carlitz period is made in `Period.FundamentalPeriod`.
 -/
 
 namespace Carlitz
@@ -66,7 +66,7 @@ theorem algebraicIndependent_option_period_normalization {ι : Type*} (x : ι �
     exact not_congr haH
   rw [AlgebraicIndependent.option_iff, AlgebraicIndependent.option_iff, htrans]
 
-/-- Note 15, §2 in the pair convention `![x, H]` and `![x, a]`. -/
+/-- The informal proof, §2 in the pair convention `![x, H]` and `![x, a]`. -/
 theorem algebraicIndependent_period_normalization (x : E)
     {H a c : E} (hHa : H * a = c) (hc : c ≠ 0) (hc_alg : IsAlgebraic k c) :
     AlgebraicIndependent k ![x, H] ↔ AlgebraicIndependent k ![x, a] := by

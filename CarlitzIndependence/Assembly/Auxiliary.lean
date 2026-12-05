@@ -5,7 +5,7 @@ public import CarlitzIndependence.Cancellation.PeriodDominance
 
 @[expose] public section
 
-/-! # The rational auxiliary value and its valuation (Note 15, §8)
+/-! # The rational auxiliary value and its valuation (the informal proof, §8)
 
 `x_n = -∑_r c_r A_r` with `A_r = ∑_{b ∈ I} X_{b,r} b_r^b`. Under the relation,
 `x_n = U_per + U_exp`. The period part has valuation exactly `νM + O(1)`;

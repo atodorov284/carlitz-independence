@@ -6,13 +6,13 @@ public import CarlitzIndependence.Period.TailSplit
 
 /-! # Affine Frobenius relations and their aligned exponential tails
 
-A hypothetical relation of Note 15, §3, has the form
+A hypothetical relation of the informal proof, §3, has the form
 `∑_{b ∈ I} S_b(e) H^b = 0` with `S_b(X) = s_{b,*} + ∑_{j ≤ J} s_{b,j} X^{q^j}`
 and coefficients in `A = F[θ]`. This file records, for one such relation,
-the aligned approximants `X_{b,r} = S_{b,n-r}^{q^r}` of Note 15, §4, the exact
+the aligned approximants `X_{b,r} = S_{b,n-r}^{q^r}` of the informal proof, §4, the exact
 tail identity (1), its valuation bound, and the common denominator (2).
 
-Lean's `E N` sums the factorial indices below `N`, so Note 15's `E_{N-j}` is
+Lean's `E N` sums the factorial indices below `N`, so the informal proof's `E_{N-j}` is
 `E (N - j + 1)` here.
 -/
 
@@ -72,7 +72,7 @@ private theorem frob_pow_pow (x : KInf F) (r j : ℕ) :
     (x ^ (q F ^ j)) ^ (q F ^ r) = x ^ (q F ^ (r + j)) := by
   rw [← pow_mul, ← pow_add, add_comm]
 
-/-- Note 15, (1): the aligned exponential error is a convergent sum
+/-- The informal proof, (1): the aligned exponential error is a convergent sum
 starting at factorial index `n + 1`. -/
 theorem hasSum_errTerm (b r n : ℕ) (hn : r + R.J ≤ n) :
     HasSum (fun i => R.errTerm b r (n + 1 + i)) (R.value b ^ (q F ^ r) - R.approx b r n) := by
@@ -108,7 +108,7 @@ theorem tendsto_approx (b r : ℕ) :
   intro N
   exact ⟨N + r + j, fun n hn => by omega⟩
 
-/-- Note 15, (2): every aligned approximant has denominator `D_n`. -/
+/-- The informal proof, (2): every aligned approximant has denominator `D_n`. -/
 theorem exists_approx_eq_div (b r n : ℕ) (hn : r + R.J ≤ n) :
     ∃ P : A F, R.approx b r n = polynomialMap P / polynomialMap (D (Fq := F) n) := by
   classical
@@ -131,7 +131,7 @@ theorem exists_approx_eq_div (b r n : ℕ) (hn : r + R.J ≤ n) :
   rw [Finset.sum_congr rfl hP, ← Finset.sum_div, map_add, map_sum, add_div, map_mul, map_pow,
     mul_div_cancel_right₀ _ hD]
 
-/-- The error summand through the kernel polynomial: in Note 15 notation,
+/-- The error summand through the kernel polynomial: in the informal proof notation,
 `K_r(T_h) R_b^{(r)}(T_h) / D_h`. -/
 theorem errTerm_eq (b r h : ℕ) :
     R.errTerm b r h =

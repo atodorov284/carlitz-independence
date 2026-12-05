@@ -6,12 +6,12 @@ public import CarlitzIndependence.Foundations.ExponentialTranscendence
 
 @[expose] public section
 
-/-! # From a minimal period relation to the engine (Note 15, §3)
+/-! # From a minimal period relation to the engine (the informal proof, §3)
 
 A relation `P(e, H) = 0` whose `e`-exponents are `0` or powers of `q` is turned
 into `AffineData` by clearing denominators. Taking `P` of least `H`-degree gives
 Lemma 1, so the cancellation engine applies. With constant coefficients the
-same argument proves that `H` is transcendental (C20).
+same argument proves that `H` is transcendental.
 -/
 
 namespace Carlitz
@@ -81,7 +81,7 @@ theorem aevalTower_eq_sum (e x : KInf F) (P : Polynomial (Polynomial (k F))) (s 
   intro b _ hb
   rw [notMem_support_iff.mp hb, map_zero, zero_mul]
 
-/-- Note 15, §§3–10: an affine period relation between `e` and `H` is impossible,
+/-- The informal proof, §§3–10: an affine period relation between `e` and `H` is impossible,
 provided `H` is transcendental or the relation has no exponential part. -/
 theorem false_of_periodRelation {allowed : ℕ → Prop}
     (hallowed : ∀ j, allowed j → AffineExponent F j)
@@ -183,7 +183,7 @@ theorem false_of_periodRelation {allowed : ℕ → Prop}
     ⟨P.natDegree, Finset.mem_filter.mpr ⟨natDegree_mem_support_of_ne_zero hP0, hpos⟩⟩
   exact R.false_of_relation h0 hne hrel hind hT'
 
-/-- **C20.** The normalized reciprocal Carlitz period is transcendental over `k`. -/
+/-- The normalized reciprocal Carlitz period is transcendental over `k`. -/
 theorem transcendental_H : Transcendental (k F) (H (F := F)) := by
   rintro ⟨p, hp0, hp⟩
   apply false_of_periodRelation (F := F) (allowed := fun j => j = 0) (fun j hj => Or.inl hj) _

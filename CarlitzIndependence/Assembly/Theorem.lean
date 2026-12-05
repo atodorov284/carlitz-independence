@@ -7,14 +7,14 @@ public import Mathlib.RingTheory.Algebraic.Integral
 
 @[expose] public section
 
-/-! # Algebraic independence of the Carlitz exponential and period (Note 15)
+/-! # Algebraic independence of the Carlitz exponential and period (the informal proof)
 
 For every finite field `F`, the Carlitz exponential `e_C(1)` and the normalized
 reciprocal period `H` are algebraically independent over `k = F(θ)`. Since the
 Carlitz period is a nonzero algebraic multiple of `H⁻¹`, the same holds for
 `e_C(1)` and the period `π̃`, in any field containing a `(q-1)`-st root of `-θ`.
 
-The linearization of Note 15, §3: if `e` is algebraic over `k[H]`, an integral
+The linearization of the informal proof, §3: if `e` is algebraic over `k[H]`, an integral
 multiple `y e` generates a finite `k[H]`-module, so `1` and the powers
 `(y e)^{q^j}` satisfy a nontrivial `k[H]`-linear relation.
 -/
@@ -67,7 +67,7 @@ theorem aevalTower_map_C (e x : KInf F) (ρ : Polynomial (k F)) :
 
 set_option synthInstance.maxHeartbeats 400000 in
 set_option maxHeartbeats 800000 in
-/-- Note 15, §3: algebraic dependence yields an affine Frobenius period relation. -/
+/-- The informal proof, §3: algebraic dependence yields an affine Frobenius period relation. -/
 theorem exists_affine_relation (hH : Transcendental (k F) (H (F := F)))
     (hdep : ¬ AlgebraicIndependent (k F) ![expOne (F := F), H]) :
     ∃ P : Polynomial (Polynomial (k F)),
@@ -177,7 +177,7 @@ theorem exists_affine_relation (hH : Transcendental (k F) (H (F := F)))
     · exact Or.inl hji
     · exact Or.inr ⟨i, hji⟩
 
-/-- **Note 15.** The Carlitz exponential `e_C(1)` and the normalized reciprocal period
+/-- The Carlitz exponential `e_C(1)` and the normalized reciprocal period
 `H` are algebraically independent over `k = F(θ)`, for every finite field `F`. -/
 theorem algebraicIndependent_expOne_H :
     AlgebraicIndependent (k F) ![expOne (F := F), H] := by
@@ -185,7 +185,7 @@ theorem algebraicIndependent_expOne_H :
   exact false_of_periodRelation (F := F) (allowed := AffineExponent F) (fun j hj => hj)
     (exists_affine_relation transcendental_H hdep) (Or.inl transcendental_H)
 
-/-- **Note 15, C23.** `e_C(1)` and the Carlitz period `π̃` are algebraically independent
+/-- `e_C(1)` and the Carlitz period `π̃` are algebraically independent
 over `k`, in any field containing a chosen `(q-1)`-st root of `-θ`, with `π̃` given by
 the standard product normalization. -/
 theorem algebraicIndependent_expOne_fundamentalPeriod {E : Type*} [Field E] [Algebra (k F) E]

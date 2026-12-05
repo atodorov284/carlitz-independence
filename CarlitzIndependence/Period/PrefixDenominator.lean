@@ -7,7 +7,7 @@ public import Mathlib.Algebra.Ring.GeomSum
 
 /-! # Denominators of aligned period prefixes
 
-Note 15, §5 writes each factor as `[i + 1] / θ ^ (q ^ (i + 1))`.
+the informal proof, §5 writes each factor as `[i + 1] / θ ^ (q ^ (i + 1))`.
 After raising the prefix to `q ^ r`, the denominator exponents add to a
 geometric sum. Multiplying by the remaining power of `θ` gives a denominator
 common to all offsets `r ≤ m`.
@@ -86,7 +86,7 @@ private theorem periodPrefixDenomExponent_mul (n r : ℕ) :
     _ = _ := by
       rw [geom_sum_mul_of_one_le hq, Nat.sub_mul, one_mul, ← pow_add, Nat.add_assoc]
 
-/-- The exponent in the exact formula of Note 15, §5. -/
+/-- The exponent in the exact formula of the informal proof, §5. -/
 theorem periodPrefixDenomExponent_eq (m r : ℕ) (hr : r ≤ m) :
     periodPrefixDenomExponent F (m - r) r =
       (q F ^ (m + 1) - q F ^ (r + 1)) / (q F - 1) := by

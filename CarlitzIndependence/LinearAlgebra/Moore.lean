@@ -11,7 +11,7 @@ public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
 A nonzero left kernel vector would give a nonzero polynomial of degree at most
 `q ^ (m - 1)` vanishing on the `q ^ m` distinct linear combinations of the columns'
-base elements. This is the Moore determinant argument in Note 15, §7, used for
+base elements. This is the Moore determinant argument in the informal proof, §7, used for
 the dominant determinant in the Carlitz exponential–period investigation.
 -/
 
