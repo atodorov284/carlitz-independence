@@ -7,4 +7,3 @@ markdown: kramdown
 github_username: atodorov284
 header_pages:
   - index.md
-  - dashboard.md
