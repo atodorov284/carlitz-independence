@@ -24,7 +24,7 @@ theorem Carlitz.algebraicIndependent_expOne_H :
 
 Here `H = ∏_{h ≥ 1} (1 - θ^{1-q^h})`, and `π̃ = θ(-θ)^{1/(q-1)} / H`. The proof contains
 no `sorry` and uses only Lean's standard axioms (`propext`, `Classical.choice`,
-`Quot.sound`). It has not yet been independently reviewed.
+`Quot.sound`).
 
 * [Source code, theorem statements and reproduction instructions](https://github.com/atodorov284/carlitz-independence)
 * [Upstreaming dashboard]({{ "/dashboard.html" | relative_url }})

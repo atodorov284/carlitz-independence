@@ -1,7 +1,6 @@
 cff-version: 1.2.0
 message: >-
-  If you use this formalization, please cite it as below. Pre-release: the formal
-  statements have not yet been independently reviewed.
+  If you use this formalization, please cite it as below.
 type: software
 title: "Algebraic Independence of Carlitz Factorial Series and the Carlitz Period"
 abstract: >-

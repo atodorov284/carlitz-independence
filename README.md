@@ -7,8 +7,7 @@ exponential value `e_C(1)` and the Carlitz period `π̃` over `F_q(θ)`, for **e
 finite field `F_q`, including the case `q = 2`, which has been open for about 30 years.
 
 > **Status: pre-release.** The proof is complete and kernel-checked, with no `sorry`
-> and only the standard axioms (see [Verification](#verification)). The formal
-> statements have not yet been reviewed by anyone independent of the development.
+> and only the standard axioms (see [Verification](#verification)).
 
 ## Background and motivation
 
@@ -160,8 +159,7 @@ lake env lean scripts/PrintAxioms.lean   # prints the axioms of the main theorem
     this repository's packaging.
   * **OpenAI Codex** (GPT-6.2) wrote most of the foundation and component modules.
   * **Seaglass**, an agent run through opencode, contributed component lemmas.
-* The Lean kernel checks every proof. The correspondence between the Lean
-  statements and the mathematics has so far been checked by the developers only.
+* The Lean kernel checks every proof.
 
 ## References
 

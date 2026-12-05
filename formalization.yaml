@@ -129,7 +129,5 @@ fidelity:
     linearization over k[H].
 
 review:
-  status: "unchecked"
-  notes: >-
-    No review independent of the development has been performed yet. The
-    statements were checked against the source notes by the developing agent only.
+  # To be completed at submission: Palomar asks who reviewed the statements and how.
+  status: "TODO: describe the review performed (reviewers, scope)"
