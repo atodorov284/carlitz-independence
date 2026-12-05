@@ -1,7 +1,12 @@
-# Contributing to [Project]
+# Contributing to CarlitzIndependence
 
-Thank you for your interest in contributing to [Project]! We welcome contributions from the
-community and appreciate your efforts to improve the project. Please follow the guidelines below
-to ensure a smooth contribution process.
+Thank you for your interest in this formalization.
 
-[ADD CONTENTS HERE]
+* **Issues.** Please report suspected mismatches between the Lean statements and the
+  mathematical claims, build problems, or bibliographic errors through the issue tracker.
+* **Pull requests.** Changes must keep `lake build` green with `warningAsError = true`.
+  They must introduce no `sorry` and no axioms beyond `propext`, `Classical.choice`
+  and `Quot.sound`; check with `lake env lean scripts/PrintAxioms.lean`. They must
+  also keep every file in the Lean module system.
+* **Statements.** Please do not change the statements of the main theorems or the
+  definitions they depend on without discussion in an issue first.

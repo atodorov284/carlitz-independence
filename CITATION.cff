@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: >-
+  If you use this formalization, please cite it as below. Pre-release: the formal
+  statements have not yet been independently reviewed.
+type: software
+title: "Algebraic Independence of Carlitz Factorial Series and the Carlitz Period"
+abstract: >-
+  A Lean 4 / Mathlib formalization proving that the Carlitz exponential value
+  e_C(1) and the Carlitz period are algebraically independent over F_q(θ) for
+  every finite field F_q, including characteristic two. Kernel-checked with no
+  sorry; the main theorems depend only on propext, Classical.choice and Quot.sound.
+authors:
+  - name: "TODO: maintainer full name"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+version: "0.1.0-pre"
+license: Apache-2.0
+repository-code: "TODO: https://github.com/<owner>/carlitz-independence"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - Carlitz module
+  - Drinfeld modules
+  - transcendence
+  - algebraic independence
+  - function fields

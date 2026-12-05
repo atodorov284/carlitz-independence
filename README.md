@@ -1,257 +1,162 @@
-# Lean 4 Project Template
+# Algebraic Independence of Carlitz Factorial Series and the Carlitz Period
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-lightblue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Zulip : Topic](https://img.shields.io/badge/Zulip-Topic-%237E57C2.svg?logo=zulip&logoColor=white)](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Tutorial.3A.20Getting.20Started.20with.20Blueprint-Driven.20Projects)
-[![YouTube : Tutorial](https://img.shields.io/badge/YouTube-Tutorial-%23FF0000.svg?logo=youtube&logoColor=white)](https://youtu.be/KyuyTsLgkMY)
 
-This repository contains a template for blueprint-driven formalization projects in Lean 4.
+A Lean 4 / Mathlib formalization of the algebraic independence of the Carlitz
+exponential value `e_C(1)` and the Carlitz period `π̃` over `F_q(θ)`, for
+**every** finite field `F_q`, including characteristic two.
 
-## Install Lean 4
+> **Status: pre-release, not yet independently reviewed.** The proofs are complete
+> and kernel-checked, with no `sorry` and only the standard axioms (see
+> [Verification](#verification)). The formal statements have not yet been
+> reviewed by anyone independent of the development. Please read
+> [Scope and fidelity](#scope-and-fidelity) before citing.
 
-Ensure that you have a functioning Lean 4 installation. If you do not, please follow
-the [Lean installation guide](https://leanprover-community.github.io/get_started.html).
+## Main results
 
-## Use this Template
+Let `F` be a finite field with `q` elements, `A = F[θ]`, `k = F(θ)` and
+`k_∞ = F((1/θ))` the completion of `k` at infinity, normalized by `v(θ) = -1`.
 
-To create a new repository using this template, ensure you are on the correct repository page
-([LeanProject](https://github.com/leanprover-community/LeanProject)) and then follow these steps:
+* The **Carlitz factorial**: `D_0 = 1`, `D_h = [h] D_{h-1}^q` with `[h] = θ^{q^h} - θ`.
+* The **Carlitz exponential at 1**: `e_C(1) = ∑_{h ≥ 0} 1 / D_h ∈ k_∞`.
+* The **normalized reciprocal period**: `H = ∏_{h ≥ 1} (1 - θ^{1 - q^h}) ∈ k_∞`.
+* The **Carlitz period** in its product normalization: for a root `ρ` of
+  `ρ^{q-1} = -θ`, `π̃ = -ρ^q / H = θ ρ / H`.
 
-1. Click the **Use this template** button located at the top right of the repository page.
-2. Click the **Create a new repository** button.
-3. Select the account or organization where you want to create it, choose a name for the new
-repository, and click the **Create repository** button.
+**Theorem.** `e_C(1)` and `H` are algebraically independent over `k`.
+Consequently, `e_C(1)` and `π̃` are algebraically independent over `k`.
 
-## Clone this Repository
+```lean
+theorem Carlitz.algebraicIndependent_expOne_H {F : Type*} [Field F] [Fintype F] :
+    AlgebraicIndependent (k F) ![expOne, H]
 
-To clone this repository to your local machine, please refer to the relevant section of the
-GitHub documentation [here](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository).
+theorem Carlitz.algebraicIndependent_expOne_fundamentalPeriod
+    {F : Type*} [Field F] [Fintype F] {E : Type*} [Field E] [Algebra (k F) E]
+    (j : KInf F →ₐ[k F] E) (ρ : E)
+    (hρ : ρ ^ (q F - 1) = -algebraMap (k F) E RatFunc.X) :
+    AlgebraicIndependent (k F) ![j expOne, fundamentalPeriod j ρ]
+```
 
-## Customize this Template
+Two intermediate results are of independent interest:
 
-To tailor this template to your specific project, follow these steps:
+```lean
+theorem Carlitz.transcendental_expOne : Transcendental (k F) expOne
+theorem Carlitz.transcendental_H : Transcendental (k F) H
+```
 
-1. If you don't have a Python environment, you can install one by following the instructions in the
-[Python installation guide](https://www.python.org/downloads/).
-1. Verify your Python installation by running:
-    ```bash
-    python3 --version
-    ```
-1. Verify your Pip installation by running:
-    ```bash
-    pip3 --version
-    ```
-1. Ensure your terminal is in the project directory by running the following command:
-    ```bash
-    cd path/to/your/project
-    ```
-1.	Execute the customization script by running:
-    ```bash
-    scripts/customize_template.py NewProject
-    ```
-    where `NewProject` must be replaced by the name of your project.
+For `q ≥ 3` the independence of `e_C(1)` and `π̃` follows from work of Denis.
+Pellarin (2017) records the case `q = 2` as open.
 
-The script [`customize_template.py`](scripts/customize_template.py) will automatically rename the
-project folder and update the necessary files and configurations to match the new project name.
+## Scope and fidelity
 
-## Configure GitHub Pages
+* **Ambient field.** `k F` is `RatFunc F`. `KInf F` is `LaurentSeries F`, with
+  local parameter `u = 1/θ` (`HahnSeries.single 1 1`) and `θ = u⁻¹`. The
+  `k`-algebra structure on `KInf F` is `fractionAlgebra`, induced by `θ ↦ θ`, which
+  is the completion at infinity. It is **not** Mathlib's coercion
+  `RatFunc F → LaurentSeries F`, which expands at `θ = 0`. The statements use this
+  structure through named local instances.
+* **Definitions as limits.** `expOne` and `H` are the limits, in the complete field
+  `KInf F`, of the partial sums `∑_{h<n} 1/D_h` and of the partial products
+  `∏_{i<n} (1 - θ^{1-q^{i+1}})`.
+* **The period.** `fundamentalPeriod j ρ` is defined by the product formula above,
+  in any field `E` with a `k`-algebra map `j : KInf F → E` and a root `ρ` of
+  `ρ^{q-1} = -θ`. As `ρ` runs over the roots, these values run over the
+  `F^×`-multiples of `π̃`. This matches the normalization of Anderson–Brownawell–Papanikolas,
+  `π̃ = (-θ)^{q/(q-1)} ∏_{h ≥ 1}(1 - θ^{1-q^h})^{-1}`, up to the choice of root. The
+  identification of this product with a generator of the kernel of the Carlitz
+  exponential is cited (Khaochim–Papanikolas, eq. (1.1)), **not** formalized.
+* **No further hypotheses.** The theorems carry no hypotheses beyond `[Field F]` and
+  `[Fintype F]`, plus, for the period, the defining equation of `ρ`.
 
-To set up GitHub Pages for your repository, follow these steps:
+## Verification
 
-1. Go to the **Settings** tab of your repository.
-2. In the left sidebar, click on the **Pages** section.
-3. In the **Source** dropdown, select `GitHub Actions`.
+| Check | Result |
+|---|---|
+| Lean toolchain | `leanprover/lean4:v4.36.0` |
+| Mathlib | `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (exact `lake-manifest.json` of the verified environment) |
+| Clean build | `lake build`: 35 project modules, `warningAsError = true`, succeeds |
+| `sorry` | none |
+| Axioms of the four theorems above | `propext`, `Classical.choice`, `Quot.sound` |
+| Lean module system | every source file is a `module` |
 
-One workflow deploys the site. Which one depends on your project:
+The development was first verified in its source research repository. There a
+full replay of every declaration from an empty kernel, Mathlib included, also
+passed. The files here are byte-identical to the verified ones, except for the
+import prefix and the module-system headers.
 
-- Projects with a blueprint deploy the site from the workflow that `leanblueprint new` creates.
-  Follow the [Blueprint](#blueprint) section below. Its
-  [step 4](#4-add-the-upstreaming-dashboard-to-the-blueprint-workflow) adds the upstreaming
-  dashboard to that workflow.
-- Projects without a blueprint deploy the site from
-  [`deploy-pages.yml`](.github/workflows/deploy-pages.yml). This workflow builds the Jekyll site in
-  [`website`](website), runs the
-  [`upstreaming-dashboard-action`](https://github.com/leanprover-community/upstreaming-dashboard-action),
-  and deploys the result to GitHub Pages. It is disabled by default. To enable it, follow the
-  instructions in the comments at the top of the file.
-
-## Repository Layout
-
-The template repository is organized as follows (listing the main folders and files):
-
-- [`.github`](.github) contains GitHub-specific configuration files and workflows.
-    - [`workflows`](.github/workflows) contains GitHub Actions workflow files.
-        - [`build-project.yml`](.github/workflows/build-project.yml) defines the workflow for building
-        the Lean project on pushes, pull requests, and manual triggers. This is a minimalistic build
-        workflow which is not necessary if you decide to generate a blueprint (see instructions below)
-        and can be manually disabled by clicking on the **Actions** tab, selecting **Build Project**
-        in the left sidebar, then clicking the horizontal triple dots (⋯) on the right,
-        and choosing **Disable workflow**.
-        - [`deploy-pages.yml`](.github/workflows/deploy-pages.yml) defines the workflow for building
-        and deploying a GitHub Pages site with the upstreaming dashboard, for projects without a
-        blueprint. It is disabled by default (see **Configure GitHub Pages** above).
-        - [`create-release.yml`](.github/workflows/create-release.yml): defines the workflow for creating a new Git tag and GitHub release when the `lean-toolchain` file is updated in the `main` branch. Ensure the following settings are configured under **Settings > Actions > General > Workflow permissions**: "Read and write permissions" and "Allow GitHub Actions to create and approve pull requests".
-        - [`update.yml`](.github/workflows/update.yml) is the dependency
-        update workflow to be triggered manually by default. [It's not documented yet, but it will be soon.]
-    - [`dependabot.yml`](.github/dependabot.yml) is the configuration file to automate CI dependency updates.
-- [`.vscode`](.vscode) contains Visual Studio Code configuration files
-    - [`extensions.json`](.vscode/extensions.json) recommends VS Code extensions for the project.
-    - [`settings.json`](.vscode/settings.json) defines the project-specific settings for VS Code.
-- [`Project`](Project) should contain the Lean code files.
-    - [`Mathlib`](Project/Mathlib) should contain `.lean` files with declarations missing from the
-    current version of Mathlib.
-    - [`Example.lean`](Project/Example.lean) is a sample Lean file.
-- [`scripts`](scripts) contains scripts to update Mathlib ensuring that the latest version is
-fetched and integrated into the development environment.
-- [`website`](website) contains the Jekyll files for the GitHub Pages homepage of projects without
-a blueprint, which displays the upstreaming dashboard. Projects with a blueprint use `home_page`
-instead (see the Blueprint section below).
-- [`.gitignore`](.gitignore) specifies files and folders to be ignored by Git.
-and environment.
-- [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) should contain the code of conduct for the project.
-- [`CONTRIBUTING.md`](CONTRIBUTING.md) should provide the guidelines for contributing to the
-project.
-- [`lakefile.toml`](lakefile.toml) is the configuration file for the Lake build system used in
-Lean projects.
-- [`lean-toolchain`](lean-toolchain) specifies the Lean version and toolchain used for the project.
-
-## Blueprint
-
-### 0. Selected Collaborative Projects
-
-- [Fermat's Last Theorem for Exponent 3](https://pitmonticone.github.io/FLT3/) by Riccardo Brasca et al.
-- [Polynomial Freiman-Ruzsa Conjecture](https://github.com/teorth/pfr) by Terence Tao et al.
-- [Fermat's Last Theorem](https://imperialcollegelondon.github.io/FLT/) by Kevin Buzzard et al.
-- [Carleson Operators on Doubling Metric Measure Spaces](http://florisvandoorn.com/carleson/) by Floris van Doorn et al.
-- [Bonn Collaborative Formalization Seminar Series in Analysis](https://github.com/fpvandoorn/BonnAnalysis) by Floris van Doorn et al.
-- [Prime Number Theorem and More](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd) by Alex Kontorovich et al.
-- [Infinity Cosmos](https://github.com/emilyriehl/infinity-cosmos) by Emily Riehl et al.
-- [Analytic Number Theory Exponent Database](https://github.com/teorth/expdb) by Terence Tao et al.
-- [Groupoid Model of Homotopy Type Theory](https://github.com/sinhp/GroupoidModelofHoTTinLean4) by Sina Hazratpour et al.
-- [Equational Theories](https://github.com/teorth/equational_theories) by Terence Tao et al.
-- [Sphere Packing in 8 Dimensions](https://github.com/thefundamentaltheor3m/Sphere-Packing-Lean) by Maryna Viazovska et al.
-
-For more examples of completed and ongoing Lean projects and libraries, please
-see the [Lean Reservoir](https://reservoir.lean-lang.org).
-
-### 1. Install Dependencies
-
-To install the necessary dependencies, follow the instructions in the
-[PyGraphViz installation guide](https://pygraphviz.github.io/documentation/stable/install.html).
-
-### 2. Install LeanBlueprint Package
-
-Assuming you have a properly configured Python environment, install LeanBlueprint by running:
+## Reproducing
 
 ```bash
-pip install leanblueprint
+git clone <this repository> && cd carlitz-independence
+lake exe cache get                       # Mathlib build cache for the pinned revision
+lake build                               # builds the formalization
+lake env lean scripts/PrintAxioms.lean   # prints the axioms of the main theorems
 ```
 
-If you have an existing installation of LeanBlueprint, you can upgrade to the latest version by
-running:
+## Structure
 
-```bash
-pip install -U leanblueprint
-```
+| Directory | Content |
+|---|---|
+| `Foundations/` | Carlitz factorial, Laurent model of `k_∞`, the exponential and its aligned tails, transcendence of `e_C(1)` |
+| `Period/` | the period product, stable coefficients, aligned tails, prefix denominators, normalization, `π̃` |
+| `LinearAlgebra/` | Moore determinants, dominant block allocation, weighted determinant limits, cofactors |
+| `Polynomial/`, `Cancellation/` | minimal relations, period-row independence, valuation dominance, determinant denominators |
+| `Assembly/` | the argument from §3 to §10 of the source proof: cancellation matrix, auxiliary value, cross terms, common denominator, the cancellation engine, the transcendence of `H`, and the main theorems |
 
-### 3. Configure Blueprint
+## Mathematical source
 
-To set up the blueprint for your project, run:
+The formalization follows an informal proof, called "Note 15" below, of
+`trdeg_k k(e_C(1), π̃) = 2` by simultaneous cancellation of factorial tails and
+period coefficients. It also uses an internal verification note.
+**TODO (maintainer): state the origin and authorship of these notes.**
 
-```bash
-leanblueprint new
-```
+Background literature: L. Denis on algebraic independence in positive
+characteristic; F. Pellarin, *Remarks on Schanuel's conjecture for the Carlitz
+module* (J. Théor. Nombres Bordeaux, 2017); C. Khaochim and M. Papanikolas,
+*Effective rigid analytic trivializations for Drinfeld modules*; G. Anderson,
+W. D. Brownawell and M. Papanikolas, *Determination of the algebraic relations among
+special Γ-values in positive characteristic* (Ann. of Math., 2004).
+**TODO: complete and verify the bibliographic details before release.**
 
-Then, follow the prompts and answer the questions as you like, except for a few specific
-questions which should be answered as indicated below to ensure compatibility with this template.
+## Contributions and use of AI
 
-Respond affirmatively with `y` to the following prompt:
+This formalization was produced inside a research workflow in which AI agents
+wrote the Lean code under human direction. Nothing has yet been reviewed by a
+human independent of the development.
 
-```console
-Proceed with blueprint creation? [y/n]
-```
+* **Human direction (maintainer).** **TODO: name.** Set up the research programme,
+  supplied the source notes, defined the task breakdown, and directed and
+  integrated the agents.
+* **Claude Code (Anthropic, Claude Opus 5.5).** Integrated the component lemmas,
+  completed two component statements, and wrote the full assembly of the proof
+  (`Assembly/`, 12 modules). That includes the transcendence of `H`, the
+  linearization, the main theorems, and this repository's import and module-system port.
+* **OpenAI Codex agents.** Most foundation and component modules (`Foundations/`,
+  `LinearAlgebra/`, `Period/`, `Cancellation/`). Their commits are recorded under
+  the maintainer's Git identity. **TODO: confirm.**
+* **"seaglass" agent.** Component lemmas in `CofactorIsolation`, `StableCoefficient`,
+  `Unit`, `Normalization` and `MinimalPeriodDegree`. **TODO: name the system and model.**
 
-Respond affirmatively with `y` to the following prompt:
+Per-file provenance is recorded in the Git history of the source research repository.
 
-```console
-Modify lakefile and lake-manifest to allow checking declarations exist? [y/n] (y)
-```
+## Roadmap
 
-Respond negatively with `n` to the following prompt:
+Later releases will add the generalizations of the follow-up notes. These cover
+several rational-kernel factorial series together with the period ("Note 18"), an
+Ore-module independence criterion, and the algebraic independence of the
+hyperderivatives of `e_C(1)` with `π̃`.
 
-```console
-Modify lakefile and lake-manifest to allow building the documentation? [y/n] (y):
-```
+## Infrastructure
 
-If you want to generate a Jekyll-based home page for the project, respond
-affirmatively with `y` to the following prompt:
+This repository is based on the Lean community
+[LeanProject](https://github.com/leanprover-community/LeanProject) template (CI,
+GitHub Pages, Blueprint support). The template's own instructions are kept in
+[`docs/TEMPLATE_README.md`](docs/TEMPLATE_README.md).
 
-```console
-Do you want to create a home page for the project, with links to the blueprint, the API documentation and the repository? [y/n]:
-```
+## Citation
 
-Respond affirmatively with `y` to the following prompt:
+See [`CITATION.cff`](CITATION.cff).
 
-```console
-Configure continuous integration to compile blueprint? [y/n] (y):
-```
+## License
 
-For more details about the LeanBlueprint package and its commands, please refer to its
-[documentation](https://github.com/PatrickMassot/leanblueprint/tree/master#starting-a-blueprint).
-
-### 4. Add the Upstreaming Dashboard to the Blueprint Workflow
-
-`leanblueprint new` creates the workflow `.github/workflows/blueprint.yml`. This workflow builds
-the blueprint, the API documentation and the home page in `home_page`, and deploys them to
-GitHub Pages. To show the
-[upstreaming dashboard](https://github.com/leanprover-community/upstreaming-dashboard-action)
-on that site:
-
-1. Add this step to `.github/workflows/blueprint.yml`, before the step
-   `Compile blueprint and documentation`, where `Project` must be replaced by the name of your project:
-
-   ```yaml
-      - name: Generate upstream dashboard snippets
-        uses: leanprover-community/upstreaming-dashboard-action@cdeaeff56d9531a75a19e8b9106def00c588c688 # main as of 2026-10-12
-        with:
-          website-directory: home_page
-          project-name: Project
-          branch-name: ${{ github.event.repository.default_branch }}
-   ```
-
-2. Add the dashboard to the home page. For example, add this line at the end of `home_page/index.md`:
-
-   ```
-   {% include _upstreaming_dashboard/dashboard.md %}
-   ```
-
-   See the action's [README](https://github.com/leanprover-community/upstreaming-dashboard-action#generated-files)
-   for customization options.
-
-3. Delete `.github/workflows/deploy-pages.yml` and the `website` folder, if you have not done so
-   already. Your project should not use them.
-
-Do not enable `deploy-pages.yml` in a project with a blueprint. Two workflows that each deploy the
-whole site overwrite each other.
-
-After these steps, commit and push, then wait for the workflow **Compile blueprint** to finish.
-You can keep track of the progress in the **Actions** tab of your repository.
-
-## Selected Projects Using this Template
-
-If you have used this template to create your own Lean project and would like to share it with the community, please consider opening a [PR](https://github.com/leanprover-community/LeanProject/pulls) to add your project to this list:
-
-- [Infinity Cosmos](https://github.com/emilyriehl/infinity-cosmos) by Emily Riehl et al.
-- [Analytic Number Theory Exponent Database](https://github.com/teorth/expdb) by Terence Tao et al.
-- [Equational Theories](https://github.com/teorth/equational_theories) by Terence Tao et al.
-- [Groupoid Model of Homotopy Type Theory](https://github.com/sinhp/GroupoidModelofHoTTinLean4) by Sina Hazratpour et al.
-- [Soundness of FRI](https://github.com/BoltonBailey/FRISoundness) by Bolton Bailey et al.
-- [Weil's Converse Theorem](https://github.com/CBirkbeck/WeilConverse) by Chris Birkbeck et al.
-- [Proofs from THE BOOK](https://github.com/mo271/FormalBook) by Moritz Firsching et al.
-- [Automata Theory](https://github.com/shetzl/autth) by Stefan Hetzl et al.
-- [Dirichlet Nonvanishing](https://github.com/CBirkbeck/DirichletNonvanishing) by Chris Birkbeck et al.
-- [Seymour's Decomposition Theorem](https://github.com/Ivan-Sergeyev/seymour) by Ivan Sergeyev et al.
-- [Spectral Theorem](https://github.com/oliver-butterley/SpectralThm) by Oliver Butterley and Yoh Tanimoto.
-- [NeuralNetworks](https://github.com/or4nge19/NeuralNetworks) by Matteo Cipollina.
-- [ABC Exceptions](https://github.com/b-mehta/ABC-Exceptions) by Bhavik Mehta et al.
-- [Sphere Packing in 8 Dimensions](https://github.com/thefundamentaltheor3m/Sphere-Packing-Lean) by Maryna Viazovska et al.
-- [LeanBridge](https://github.com/CBirkbeck/LeanBridge) by Chris Birkbeck et al.
+Apache-2.0, see [`LICENSE`](LICENSE).

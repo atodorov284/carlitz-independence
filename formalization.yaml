@@ -1,0 +1,110 @@
+# DRAFT metadata for the Palomar registry (formalization.yaml v0.4).
+# Every value starting with "TODO" must be replaced by the maintainer before submission.
+version: "v0.4"
+
+project:
+  name: "Algebraic Independence of Carlitz Factorial Series and the Carlitz Period"
+  description: >-
+    For every finite field F_q, including characteristic two, the Carlitz
+    exponential value e_C(1) = sum_h 1/D_h and the Carlitz period pi-tilde are
+    algebraically independent over F_q(theta). The values lie in the completion
+    F_q((1/theta)) at infinity. The period is given by its product normalization
+    pi-tilde = theta * (-theta)^(1/(q-1)) / prod_{h>=1} (1 - theta^(1-q^h)). The
+    proof formalizes a simultaneous cancellation argument: a weighted block Moore
+    determinant cancels factorial tails and period coefficients together, and the
+    resulting auxiliary value has an exponentially large valuation, against a
+    quadratically bounded denominator. Transcendence of e_C(1) and of the period
+    product are proved along the way.
+  authors:
+    - "TODO: maintainer full name"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "TODO: maintainer full name"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11J93"   # Transcendence theory of Drinfeld and t-modules
+    - "11G09"   # Drinfeld modules; higher-dimensional motives, etc.
+    - "03B35"   # Mechanization of proofs and logical operations
+
+sources:
+  - title: "Note 15: a candidate complete proof of the Carlitz period-exponential conjecture"
+    authors:
+      - "TODO: authors of the informal proof"
+    type: "TODO: original-proof or other"
+    relationship: "TODO: formalizes (if external) or other (if original-proof)"
+    note: >-
+      Informal proof followed by the formalization, together with an internal
+      verification note. Deviations are listed under fidelity.divergences.
+  - title: "Remarks on Schanuel's conjecture for the Carlitz module"
+    authors:
+      - "Federico Pellarin"
+    type: "paper"
+    relationship: "background"
+    note: "Records the q = 2 case of the e_C(1), pi-tilde independence question as open."
+  - title: "Effective rigid analytic trivializations for Drinfeld modules"
+    authors:
+      - "Chalinee Khaochim"
+      - "Matthew A. Papanikolas"
+    type: "paper"
+    relationship: "background"
+    note: "Product formula for the Carlitz period used as the definition of pi-tilde. TODO: verify citation."
+
+status:
+  scope: >-
+    Complete for the advertised theorems. The link between the product formula
+    and the kernel of the Carlitz exponential is cited, not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Carlitz.algebraicIndependent_expOne_H"
+      file: "CarlitzIndependence/Assembly/Theorem.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "Carlitz.algebraicIndependent_expOne_fundamentalPeriod"
+      file: "CarlitzIndependence/Assembly/Theorem.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5 (Anthropic)"
+      framework: "Claude Code"
+      prompting_notes: >-
+        Integration of component lemmas and the complete assembly of the proof
+        (Assembly/, 12 modules), under human direction.
+    - method: "agent"
+      models:
+        - "TODO: OpenAI Codex model(s)"
+      framework: "Codex"
+      prompting_notes: "Foundation and component modules. TODO: confirm."
+    - method: "agent"
+      models:
+        - "TODO: system and model behind the 'seaglass' agent"
+      framework: "TODO"
+      prompting_notes: "Component lemmas in five modules."
+  notes: "TODO: wall time and spend if they are to be reported."
+
+fidelity:
+  divergences: >-
+    (1) The Carlitz period is defined by its product formula; its identification
+    with a generator of the kernel of e_C is cited. (2) The k-algebra structure on
+    F_q((1/theta)) is the completion embedding theta -> theta (fractionAlgebra),
+    not Mathlib's RatFunc-to-LaurentSeries coercion. (3) Implementation choices
+    differ from the informal note without changing the theorem. These are a cruder
+    common denominator, a different cancellation depth g, and a ring-theoretic
+    linearization over k[H].
+
+review:
+  status: "unchecked"
+  notes: >-
+    No review independent of the development has been performed yet. The
+    statements were checked against the source notes by the developing agent only.
