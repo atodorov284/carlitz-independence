@@ -1,6 +1,10 @@
-import CarlitzIndependence.Period.FirstSurvivor
-import CarlitzIndependence.Period.Product
-import CarlitzIndependence.Foundations.ExponentialTail
+module
+
+public import CarlitzIndependence.Period.FirstSurvivor
+public import CarlitzIndependence.Period.Product
+public import CarlitzIndependence.Foundations.ExponentialTail
+
+@[expose] public section
 
 /-! # Evaluation of the aligned period tail
 

@@ -1,4 +1,8 @@
-import CarlitzIndependence.Assembly.Auxiliary
+module
+
+public import CarlitzIndependence.Assembly.Auxiliary
+
+@[expose] public section
 
 /-! # The exponential part and all cross terms (Note 15, §8)
 

@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Algebra.Polynomial.Basis
-import CarlitzIndependence.Foundations.ExponentialTranscendence
+module
+
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Algebra.Polynomial.Basis
+public import CarlitzIndependence.Foundations.ExponentialTranscendence
+
+@[expose] public section
 
 /-! # Independence of the period rows and target row
 

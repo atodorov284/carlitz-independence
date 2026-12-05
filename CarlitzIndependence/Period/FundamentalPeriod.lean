@@ -1,6 +1,10 @@
-import CarlitzIndependence.Foundations.ExponentialTranscendence
-import CarlitzIndependence.Period.Normalization
-import CarlitzIndependence.Period.Unit
+module
+
+public import CarlitzIndependence.Foundations.ExponentialTranscendence
+public import CarlitzIndependence.Period.Normalization
+public import CarlitzIndependence.Period.Unit
+
+@[expose] public section
 
 /-! # The standard product normalization of the Carlitz period
 

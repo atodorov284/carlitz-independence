@@ -1,4 +1,8 @@
-import CarlitzIndependence.Period.TailSplit
+module
+
+public import CarlitzIndependence.Period.TailSplit
+
+@[expose] public section
 
 /-! # The coefficient-field structure on the Laurent field
 

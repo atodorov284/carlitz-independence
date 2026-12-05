@@ -1,6 +1,10 @@
-import CarlitzIndependence.Assembly.PeriodSide
-import CarlitzIndependence.Assembly.LaurentModule
-import CarlitzIndependence.LinearAlgebra.CofactorBound
+module
+
+public import CarlitzIndependence.Assembly.PeriodSide
+public import CarlitzIndependence.Assembly.LaurentModule
+public import CarlitzIndependence.LinearAlgebra.CofactorBound
+
+@[expose] public section
 
 /-! # The simultaneous cancellation matrix of Note 15, §§6–7
 

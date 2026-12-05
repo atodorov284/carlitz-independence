@@ -1,4 +1,8 @@
-import CarlitzIndependence.Foundations.ExponentialTail
+module
+
+public import CarlitzIndependence.Foundations.ExponentialTail
+
+@[expose] public section
 
 /-! # Exact valuation of factorial-kernel tails
 

@@ -1,5 +1,9 @@
-import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
+public import Mathlib.Data.Fin.VecNotation
+
+@[expose] public section
 
 /-!
 # Algebraic period normalization

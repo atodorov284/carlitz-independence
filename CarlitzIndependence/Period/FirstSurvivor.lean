@@ -1,4 +1,8 @@
-import CarlitzIndependence.Period.StableCoefficient
+module
+
+public import CarlitzIndependence.Period.StableCoefficient
+
+@[expose] public section
 
 /-! # Degree cutoff for stable period coefficients
 

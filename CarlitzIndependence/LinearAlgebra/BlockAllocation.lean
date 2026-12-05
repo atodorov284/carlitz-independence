@@ -1,7 +1,11 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.Rearrangement
-import Mathlib.Algebra.Order.Ring.Int
-import Mathlib.Data.Fin.Tuple.Sort
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.Rearrangement
+public import Mathlib.Algebra.Order.Ring.Int
+public import Mathlib.Data.Fin.Tuple.Sort
+
+@[expose] public section
 
 /-! # Dominant determinant block allocation
 

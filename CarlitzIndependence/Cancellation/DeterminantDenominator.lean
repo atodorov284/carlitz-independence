@@ -1,5 +1,9 @@
-import CarlitzIndependence.Foundations.LaurentModel
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import CarlitzIndependence.Foundations.LaurentModel
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+
+@[expose] public section
 
 /-! # Denominator of the auxiliary determinant
 

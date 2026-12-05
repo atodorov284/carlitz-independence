@@ -1,6 +1,10 @@
-import CarlitzIndependence.Foundations.Exponential
-import CarlitzIndependence.Foundations.FactorialAlignment
-import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
+module
+
+public import CarlitzIndependence.Foundations.Exponential
+public import CarlitzIndependence.Foundations.FactorialAlignment
+public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
+
+@[expose] public section
 
 /-! # Aligned Carlitz exponential tails
 

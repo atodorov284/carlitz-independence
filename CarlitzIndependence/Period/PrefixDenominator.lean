@@ -1,5 +1,9 @@
-import CarlitzIndependence.Period.Product
-import Mathlib.Algebra.Ring.GeomSum
+module
+
+public import CarlitzIndependence.Period.Product
+public import Mathlib.Algebra.Ring.GeomSum
+
+@[expose] public section
 
 /-! # Denominators of aligned period prefixes
 

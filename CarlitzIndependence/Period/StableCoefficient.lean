@@ -1,6 +1,10 @@
-import CarlitzIndependence.Foundations.Factorial
-import Mathlib.Algebra.Polynomial.Coeff
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import CarlitzIndependence.Foundations.Factorial
+public import Mathlib.Algebra.Polynomial.Coeff
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+
+@[expose] public section
 
 /-!
 # Stable period coefficients for the truncated reciprocal-period product

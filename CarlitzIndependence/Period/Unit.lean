@@ -1,4 +1,8 @@
-import CarlitzIndependence.Period.Product
+module
+
+public import CarlitzIndependence.Period.Product
+
+@[expose] public section
 
 /-!
 # The period limit is a unit

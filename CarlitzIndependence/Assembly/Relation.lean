@@ -1,4 +1,8 @@
-import CarlitzIndependence.Period.TailSplit
+module
+
+public import CarlitzIndependence.Period.TailSplit
+
+@[expose] public section
 
 /-! # Affine Frobenius relations and their aligned exponential tails
 

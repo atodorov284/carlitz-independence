@@ -1,7 +1,11 @@
-import CarlitzIndependence.Assembly.Linearization
-import CarlitzIndependence.Period.FundamentalPeriod
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-import Mathlib.RingTheory.Algebraic.Integral
+module
+
+public import CarlitzIndependence.Assembly.Linearization
+public import CarlitzIndependence.Period.FundamentalPeriod
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.RingTheory.Algebraic.Integral
+
+@[expose] public section
 
 /-! # Algebraic independence of the Carlitz exponential and period (Note 15)
 

@@ -1,5 +1,9 @@
-import CarlitzIndependence.Foundations.Factorial
-import CarlitzIndependence.Foundations.LaurentModel
+module
+
+public import CarlitzIndependence.Foundations.Factorial
+public import CarlitzIndependence.Foundations.LaurentModel
+
+@[expose] public section
 
 /-! Convergence of the normalized reciprocal Carlitz period product. -/
 

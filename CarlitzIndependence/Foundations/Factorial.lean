@@ -1,10 +1,14 @@
-import Mathlib.Algebra.Polynomial.Basic
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.FieldTheory.Finite.GaloisField
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.Polynomial.Basic
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.FieldTheory.Finite.GaloisField
+public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! Polynomial arithmetic of the Carlitz factorial. -/
 

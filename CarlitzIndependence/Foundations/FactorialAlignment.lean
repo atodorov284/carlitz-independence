@@ -1,4 +1,8 @@
-import CarlitzIndependence.Foundations.Factorial
+module
+
+public import CarlitzIndependence.Foundations.Factorial
+
+@[expose] public section
 
 /-! Factorial splitting and shared polynomial denominators for aligned Frobenius powers. -/
 

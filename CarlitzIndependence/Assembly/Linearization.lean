@@ -1,6 +1,10 @@
-import CarlitzIndependence.Assembly.Engine
-import CarlitzIndependence.Polynomial.MinimalPeriodDegree
-import CarlitzIndependence.Foundations.ExponentialTranscendence
+module
+
+public import CarlitzIndependence.Assembly.Engine
+public import CarlitzIndependence.Polynomial.MinimalPeriodDegree
+public import CarlitzIndependence.Foundations.ExponentialTranscendence
+
+@[expose] public section
 
 /-! # From a minimal period relation to the engine (Note 15, §3)
 

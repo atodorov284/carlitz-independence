@@ -1,4 +1,8 @@
-import CarlitzIndependence.Assembly.Denominator
+module
+
+public import CarlitzIndependence.Assembly.Denominator
+
+@[expose] public section
 
 /-! # The cancellation engine of Note 15, §§6–10
 

@@ -1,6 +1,10 @@
-import CarlitzIndependence.LinearAlgebra.BlockLimit
-import CarlitzIndependence.LinearAlgebra.CofactorIsolation
-import Mathlib.LinearAlgebra.Matrix.Adjugate
+module
+
+public import CarlitzIndependence.LinearAlgebra.BlockLimit
+public import CarlitzIndependence.LinearAlgebra.CofactorIsolation
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+
+@[expose] public section
 
 /-! # Convergence of normalized cofactors
 

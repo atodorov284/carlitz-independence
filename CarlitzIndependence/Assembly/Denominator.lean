@@ -1,5 +1,9 @@
-import CarlitzIndependence.Assembly.CrossTerms
-import CarlitzIndependence.Cancellation.DeterminantDenominator
+module
+
+public import CarlitzIndependence.Assembly.CrossTerms
+public import CarlitzIndependence.Cancellation.DeterminantDenominator
+
+@[expose] public section
 
 /-! # The auxiliary value: exact valuation and common denominator (Note 15, (11)–(12))
 

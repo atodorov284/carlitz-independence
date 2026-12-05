@@ -1,5 +1,9 @@
-import CarlitzIndependence.Assembly.Combinations
-import CarlitzIndependence.Cancellation.PeriodDominance
+module
+
+public import CarlitzIndependence.Assembly.Combinations
+public import CarlitzIndependence.Cancellation.PeriodDominance
+
+@[expose] public section
 
 /-! # The rational auxiliary value and its valuation (Note 15, §8)
 

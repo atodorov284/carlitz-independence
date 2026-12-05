@@ -1,5 +1,9 @@
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.Tactic
+module
+
+public import Mathlib.RingTheory.LaurentSeries
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! The Carlitz local field at infinity with local parameter `u = θ⁻¹`. -/
 

@@ -1,5 +1,9 @@
-import CarlitzIndependence.Assembly.Matrix
-import CarlitzIndependence.Cancellation.PeriodRows
+module
+
+public import CarlitzIndependence.Assembly.Matrix
+public import CarlitzIndependence.Cancellation.PeriodRows
+
+@[expose] public section
 
 /-! # Row combinations and the independence inputs of Lemma 2
 

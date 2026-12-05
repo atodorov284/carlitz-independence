@@ -1,3 +1,5 @@
+module
+
 import CarlitzIndependence
 
 /-! Prints the axioms used by the principal theorems. Run with

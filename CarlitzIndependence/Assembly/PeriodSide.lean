@@ -1,8 +1,12 @@
-import CarlitzIndependence.Period.TailSplit
-import CarlitzIndependence.Period.PrefixDenominator
-import CarlitzIndependence.Period.Unit
-import CarlitzIndependence.Assembly.Arithmetic
-import CarlitzIndependence.Assembly.Relation
+module
+
+public import CarlitzIndependence.Period.TailSplit
+public import CarlitzIndependence.Period.PrefixDenominator
+public import CarlitzIndependence.Period.Unit
+public import CarlitzIndependence.Assembly.Arithmetic
+public import CarlitzIndependence.Assembly.Relation
+
+@[expose] public section
 
 /-! # The aligned period side at the scale of Note 15, (5)
 

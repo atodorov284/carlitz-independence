@@ -1,8 +1,12 @@
-import CarlitzIndependence.Foundations.LaurentModel
-import CarlitzIndependence.Foundations.Factorial
-import CarlitzIndependence.LinearAlgebra.BlockAllocation
-import CarlitzIndependence.LinearAlgebra.Moore
-import Mathlib.LinearAlgebra.Matrix.Block
+module
+
+public import CarlitzIndependence.Foundations.LaurentModel
+public import CarlitzIndependence.Foundations.Factorial
+public import CarlitzIndependence.LinearAlgebra.BlockAllocation
+public import CarlitzIndependence.LinearAlgebra.Moore
+public import Mathlib.LinearAlgebra.Matrix.Block
+
+@[expose] public section
 
 /-! # Limit of normalized weighted determinants
 

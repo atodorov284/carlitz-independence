@@ -1,35 +1,37 @@
-import CarlitzIndependence.Assembly.Arithmetic
-import CarlitzIndependence.Assembly.Auxiliary
-import CarlitzIndependence.Assembly.Combinations
-import CarlitzIndependence.Assembly.CrossTerms
-import CarlitzIndependence.Assembly.Denominator
-import CarlitzIndependence.Assembly.Engine
-import CarlitzIndependence.Assembly.LaurentModule
-import CarlitzIndependence.Assembly.Linearization
-import CarlitzIndependence.Assembly.Matrix
-import CarlitzIndependence.Assembly.PeriodSide
-import CarlitzIndependence.Assembly.Relation
-import CarlitzIndependence.Assembly.Theorem
-import CarlitzIndependence.Cancellation.DeterminantDenominator
-import CarlitzIndependence.Cancellation.PeriodDominance
-import CarlitzIndependence.Cancellation.PeriodRows
-import CarlitzIndependence.Foundations.Exponential
-import CarlitzIndependence.Foundations.ExponentialTail
-import CarlitzIndependence.Foundations.ExponentialTranscendence
-import CarlitzIndependence.Foundations.Factorial
-import CarlitzIndependence.Foundations.FactorialAlignment
-import CarlitzIndependence.Foundations.LaurentModel
-import CarlitzIndependence.LinearAlgebra.BlockAllocation
-import CarlitzIndependence.LinearAlgebra.BlockLimit
-import CarlitzIndependence.LinearAlgebra.CofactorBound
-import CarlitzIndependence.LinearAlgebra.CofactorIsolation
-import CarlitzIndependence.LinearAlgebra.Moore
-import CarlitzIndependence.Period.FirstSurvivor
-import CarlitzIndependence.Period.FundamentalPeriod
-import CarlitzIndependence.Period.Normalization
-import CarlitzIndependence.Period.PrefixDenominator
-import CarlitzIndependence.Period.Product
-import CarlitzIndependence.Period.StableCoefficient
-import CarlitzIndependence.Period.TailSplit
-import CarlitzIndependence.Period.Unit
-import CarlitzIndependence.Polynomial.MinimalPeriodDegree
+module
+
+public import CarlitzIndependence.Assembly.Arithmetic
+public import CarlitzIndependence.Assembly.Auxiliary
+public import CarlitzIndependence.Assembly.Combinations
+public import CarlitzIndependence.Assembly.CrossTerms
+public import CarlitzIndependence.Assembly.Denominator
+public import CarlitzIndependence.Assembly.Engine
+public import CarlitzIndependence.Assembly.LaurentModule
+public import CarlitzIndependence.Assembly.Linearization
+public import CarlitzIndependence.Assembly.Matrix
+public import CarlitzIndependence.Assembly.PeriodSide
+public import CarlitzIndependence.Assembly.Relation
+public import CarlitzIndependence.Assembly.Theorem
+public import CarlitzIndependence.Cancellation.DeterminantDenominator
+public import CarlitzIndependence.Cancellation.PeriodDominance
+public import CarlitzIndependence.Cancellation.PeriodRows
+public import CarlitzIndependence.Foundations.Exponential
+public import CarlitzIndependence.Foundations.ExponentialTail
+public import CarlitzIndependence.Foundations.ExponentialTranscendence
+public import CarlitzIndependence.Foundations.Factorial
+public import CarlitzIndependence.Foundations.FactorialAlignment
+public import CarlitzIndependence.Foundations.LaurentModel
+public import CarlitzIndependence.LinearAlgebra.BlockAllocation
+public import CarlitzIndependence.LinearAlgebra.BlockLimit
+public import CarlitzIndependence.LinearAlgebra.CofactorBound
+public import CarlitzIndependence.LinearAlgebra.CofactorIsolation
+public import CarlitzIndependence.LinearAlgebra.Moore
+public import CarlitzIndependence.Period.FirstSurvivor
+public import CarlitzIndependence.Period.FundamentalPeriod
+public import CarlitzIndependence.Period.Normalization
+public import CarlitzIndependence.Period.PrefixDenominator
+public import CarlitzIndependence.Period.Product
+public import CarlitzIndependence.Period.StableCoefficient
+public import CarlitzIndependence.Period.TailSplit
+public import CarlitzIndependence.Period.Unit
+public import CarlitzIndependence.Polynomial.MinimalPeriodDegree
