@@ -9,10 +9,11 @@ abstract: >-
   e_C(1) and the Carlitz period are algebraically independent over F_q(θ) for
   every finite field F_q, including characteristic two. Kernel-checked with no
   sorry; the main theorems depend only on propext, Classical.choice and Quot.sound.
+  The Lean code was written under the author's direction by AI agents: Claude Code
+  (Anthropic, Claude Opus 5.5), OpenAI Codex (GPT-6.2) and Seaglass (opencode).
 authors:
   - given-names: Aleksandar
     family-names: Todorov
-  - name: "Claude Code (Anthropic, Claude Opus 5.5)"
 version: "0.1.0-pre"
 license: Apache-2.0
 repository-code: "https://github.com/atodorov284/carlitz-independence"
