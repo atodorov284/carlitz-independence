@@ -1,19 +1,13 @@
 name: Build and Deploy Pages
 
-# This workflow builds a GitHub Pages site with the upstreaming dashboard. It is disabled by
-# default: only the manual trigger is active. Choose one of the following:
-#
-# - Your project has a blueprint: delete this file and the `website` folder. The workflow that
-#   `leanblueprint new` creates should deploy the site instead. See the README, section
-#   "Blueprint", step 4, to add the dashboard there.
-# - Your project has no blueprint: uncomment the `push` and `schedule` triggers below, then
-#   delete this comment.
+# Builds the project website (`website/`) and the upstreaming dashboard, and deploys
+# them to GitHub Pages on every push to `main`. If a blueprint is added later, follow
+# docs/TEMPLATE_README.md, section "Blueprint", and let its workflow deploy the site.
 on:
   workflow_dispatch:
-  # push:
-  #   branches:
-  #     - main
-  #     - master
+  push:
+    branches:
+      - main
   # schedule:
   #   - cron: '0 6 * * *'
 

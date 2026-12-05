@@ -4,7 +4,7 @@
 
 A Lean 4 / Mathlib formalization of the algebraic independence of the Carlitz
 exponential value `e_C(1)` and the Carlitz period `π̃` over `F_q(θ)`, for **every**
-finite field `F_q`, including the case `q = 2`.
+finite field `F_q`, including the case `q = 2`, which has been open for about 30 years.
 
 > **Status: pre-release.** The proof is complete and kernel-checked, with no `sorry`
 > and only the standard axioms (see [Verification](#verification)). The formal
@@ -13,10 +13,7 @@ finite field `F_q`, including the case `q = 2`.
 ## Background and motivation
 
 The numbers `e` and `π` are both transcendental, but it is unknown whether they are
-algebraically independent over `ℚ`. This is a special case of Schanuel's conjecture.
-There is a well-developed analogue over function fields of positive
-characteristic. There, `ℤ`, `ℚ` and `ℂ` are replaced by `A = F_q[θ]`, `k = F_q(θ)`
-and `ℂ_∞`, the completion of an algebraic closure of `k_∞ = F_q((1/θ))`.
+algebraically independent over `ℚ`. There is a well-developed analogue over function fields of positive characteristic. There, `ℤ`, `ℚ` and `ℂ` are replaced by `A = F_q[θ]`, `k = F_q(θ)` and `ℂ_∞`, the completion of an algebraic closure of `k_∞ = F_q((1/θ))`.
 
 In this setting the role of the exponential function is played by the **Carlitz
 exponential** (Carlitz, 1935)
@@ -155,9 +152,7 @@ lake env lean scripts/PrintAxioms.lean   # prints the axioms of the main theorem
 
 ## Authorship and use of AI
 
-* **Aleksandar Todorov** developed the mathematical proof. ChatGPT (GPT-6.2)
-  contributed to developing the proof. He also designed the formalization programme
-  and directed its execution.
+* **Aleksandar Todorov**, together with ChatGPT (GPT-6.2), developed the mathematical proof and designed the formalization programme and directed its execution.
 * The Lean code was written by AI agents under his direction:
   * **Claude Code** (Anthropic, Claude Opus 5.5) integrated the component lemmas
     and wrote the complete assembly of the proof (`Assembly/`): the cancellation
