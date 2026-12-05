@@ -10,8 +10,9 @@ abstract: >-
   every finite field F_q, including characteristic two. Kernel-checked with no
   sorry; the main theorems depend only on propext, Classical.choice and Quot.sound.
 authors:
-  - name: "TODO: maintainer full name"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
+  - given-names: Aleksandar
+    family-names: Todorov
+    # orcid: "https://orcid.org/0000-0000-0000-0000"   # TODO: optional
 version: "0.1.0-pre"
 license: Apache-2.0
 repository-code: "TODO: https://github.com/<owner>/carlitz-independence"

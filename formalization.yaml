@@ -16,41 +16,60 @@ project:
     quadratically bounded denominator. Transcendence of e_C(1) and of the period
     product are proved along the way.
   authors:
-    - "TODO: maintainer full name"
+    - "Aleksandar Todorov"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "TODO: maintainer full name"
+    - "Aleksandar Todorov"
 
 classification:
   arxiv:
     - "math.NT"
   msc2020:
+    - "11J85"   # Algebraic independence; Gelfond's method
     - "11J93"   # Transcendence theory of Drinfeld and t-modules
     - "11G09"   # Drinfeld modules; higher-dimensional motives, etc.
     - "03B35"   # Mechanization of proofs and logical operations
 
 sources:
-  - title: "Note 15: a candidate complete proof of the Carlitz period-exponential conjecture"
+  - title: "Informal proof of the algebraic independence of e_C(1) and the Carlitz period by simultaneous cancellation"
     authors:
-      - "TODO: authors of the informal proof"
-    type: "TODO: original-proof or other"
-    relationship: "TODO: formalizes (if external) or other (if original-proof)"
-    note: >-
-      Informal proof followed by the formalization, together with an internal
-      verification note. Deviations are listed under fidelity.divergences.
-  - title: "Remarks on Schanuel's conjecture for the Carlitz module"
-    authors:
-      - "Federico Pellarin"
+      - "Aleksandar Todorov"
+    contributors:
+      - name: "ChatGPT (GPT-6.2)"
+        role: "AI assistance in developing the informal proof"
+    type: "original-proof"
+    relationship: "other"
+    note: "Original informal proof formalized here; implementation deviations are listed under fidelity.divergences."
+  - title: "Indépendance algébrique et exponentielle de Carlitz"
+    authors: ["Laurent Denis"]
     type: "paper"
+    location: "Acta Arith. 69 (1995), 75-89"
     relationship: "background"
-    note: "Records the q = 2 case of the e_C(1), pi-tilde independence question as open."
-  - title: "Effective rigid analytic trivializations for Drinfeld modules"
-    authors:
-      - "Chalinee Khaochim"
-      - "Matthew A. Papanikolas"
+    note: "Algebraic independence of e_C(1) and the Carlitz period for q >= 3."
+  - title: "Irrationalité de valeurs associées à l'exponentielle de Carlitz"
+    authors: ["Laurent Denis"]
     type: "paper"
+    location: "Monatsh. Math. 123 (1997), 43-51"
     relationship: "background"
-    note: "Product formula for the Carlitz period used as the definition of pi-tilde. TODO: verify citation."
+    note: "Linear independence of 1, e_C(1) and a normalized period over F_2(theta)."
+  - title: "On a variant of Schanuel conjecture for the Carlitz exponential"
+    authors: ["Federico Pellarin"]
+    type: "paper"
+    location: "J. Théor. Nombres Bordeaux 29 (2017), 845-873"
+    relationship: "background"
+    note: "Survey of the Denis-Schanuel conjecture; product formula for the Carlitz period."
+  - title: "Basic Structures of Function Field Arithmetic"
+    authors: ["David Goss"]
+    type: "book"
+    location: "Springer, 1996"
+    relationship: "background"
+    note: "Carlitz module, Carlitz factorials and the product formula for the period."
+  - title: "Certain quantities transcendental over GF(p^n, x)"
+    authors: ["L. I. Wade"]
+    type: "paper"
+    location: "Duke Math. J. 8 (1941), 701-720"
+    relationship: "background"
+    note: "Individual transcendence of e_C(1) and the Carlitz period."
 
 status:
   scope: >-
@@ -95,11 +114,12 @@ automation:
 
 fidelity:
   divergences: >-
-    (1) The Carlitz period is defined by its product formula; its identification
-    with a generator of the kernel of e_C is cited. (2) The k-algebra structure on
+    (1) The Carlitz period is defined by its classical product formula
+    theta (-theta)^(1/(q-1)) / H; that this generates the kernel of e_C is cited
+    (Goss 1996; Pellarin 2017), not formalized. (2) The k-algebra structure on
     F_q((1/theta)) is the completion embedding theta -> theta (fractionAlgebra),
     not Mathlib's RatFunc-to-LaurentSeries coercion. (3) Implementation choices
-    differ from the informal note without changing the theorem. These are a cruder
+    differ from the informal proof without changing the theorem. These are a cruder
     common denominator, a different cancellation depth g, and a ring-theoretic
     linearization over k[H].
 
