@@ -15,6 +15,14 @@ authors:
     family-names: Todorov
     orcid: "https://orcid.org/0009-0004-3669-7521"
 version: "0.1.0"
+doi: "10.5281/zenodo.24851895"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24851895"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.24851896"
+    description: "Version v0.1.0"
 date-released: "2026-12-05"
 license: Apache-2.0
 repository-code: "https://github.com/atodorov284/carlitz-independence"

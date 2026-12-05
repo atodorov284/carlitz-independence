@@ -1,6 +1,7 @@
 # Algebraic Independence of Carlitz Factorial Series and the Carlitz Period
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-lightblue.svg)](https://opensource.org/licenses/Apache-2.0)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24851895.svg)](https://doi.org/10.5281/zenodo.24851895)
 
 A Lean 4 / Mathlib formalization of the algebraic independence of the Carlitz
 exponential value `e_C(1)` and the Carlitz period `π̃` over `F_q(θ)`, for **every**
@@ -181,7 +182,8 @@ are kept in [`docs/TEMPLATE_README.md`](docs/TEMPLATE_README.md).
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff).
+See [`CITATION.cff`](CITATION.cff). Archived on Zenodo: [doi:10.5281/zenodo.24851895](https://doi.org/10.5281/zenodo.24851895)
+(all versions; v0.1.0 is [doi:10.5281/zenodo.24851896](https://doi.org/10.5281/zenodo.24851896)).
 
 ## License
 

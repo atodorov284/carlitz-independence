@@ -27,5 +27,6 @@ no `sorry` and uses only Lean's standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`).
 
 * [Source code, theorem statements and reproduction instructions](https://github.com/atodorov284/carlitz-independence)
+* Archived on Zenodo: [doi:10.5281/zenodo.24851895](https://doi.org/10.5281/zenodo.24851895)
 
 *Author: Aleksandar Todorov*
