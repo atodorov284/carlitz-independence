@@ -9,7 +9,7 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 /-!
 # Stable period coefficients for the truncated reciprocal-period product
 
-the informal proof, §5.  For a finite field `F` with `q = Carlitz.q F`, define the finite
+For a finite field `F` with `q = Carlitz.q F`, define the finite
 truncation
 
 `P_{N,b}(U,t) = (∏ j < N, (1 - U t^{q^j}))^b ∈ F[U][t]`.

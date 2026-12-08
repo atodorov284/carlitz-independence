@@ -1,7 +1,9 @@
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Algebra.BigOperators.Group.Multiset.Basic
 public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.MvPolynomial.Degrees
 public import Mathlib.Algebra.Order.Rearrangement
 public import Mathlib.Algebra.Order.Ring.Int
 public import Mathlib.Algebra.Polynomial.AlgebraMap
@@ -10,15 +12,30 @@ public import Mathlib.Algebra.Polynomial.Basis
 public import Mathlib.Algebra.Polynomial.BigOperators
 public import Mathlib.Algebra.Polynomial.Coeff
 public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Algebra.Polynomial.HasseDeriv
 public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.Polynomial.Taylor
 public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
+public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Data.Fin.Tuple.Sort
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.Nat.Choose.Lucas
 public import Mathlib.Data.Nat.Log
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.FieldTheory.Finite.GaloisField
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
+public import Mathlib.FieldTheory.PurelyInseparable.Basic
+public import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
+public import Mathlib.FieldTheory.RatFunc.Basic
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.LinearAlgebra.Lagrange
 public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
@@ -27,48 +44,64 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 public import Mathlib.RingTheory.Algebraic.Integral
 public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
+public import Mathlib.RingTheory.AlgebraicIndependent.Defs
 public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.RingTheory.Binomial
 public import Mathlib.RingTheory.LaurentSeries
+public import Mathlib.RingTheory.MvPolynomial.Basic
 public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.RingTheory.Valuation.Discrete.RankOne
 public import Mathlib.Tactic
 public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Algebra.Valued.NormedValued
 
 @[expose] public section
 
 /-!
-# Challenge: algebraic independence of the Carlitz exponential value and period
+# Challenge: algebraic independence of Carlitz factorial series and the Carlitz period
 
-This file is the statement a reader should audit. It imports only Mathlib, restates
-verbatim every definition that the two main theorems mention, and states with `sorry`
-the main theorems and the three facts the definitions themselves use (`θ ↦ θ` is
-injective on `F[θ]`, and the partial sums and partial products are Cauchy).
-`Solution.lean` imports the full development, and Comparator checks that it defines
-these objects identically and proves exactly these statements.
+This file is the statement a reader should audit. It imports only Mathlib, restates verbatim
+every definition that the main theorems mention, and states the main theorems with `sorry`,
+together with the three facts the definitions themselves use (`θ ↦ θ` is injective on `F[θ]`,
+and the partial sums of `e_C(1)` and the partial products of `H` are Cauchy).
+`Solution.lean` imports the full development; Comparator checks that it defines these objects
+identically and proves exactly these statements, using only the standard axioms.
 
-Objects (for a finite field `F` with `q` elements):
+Objects, for a finite field `F` with `q` elements:
+* `A F = F[θ]`, `k F = F(θ)`, `KInf F = F((1/θ))` with `v(θ) = -1`; `Ω F` is an algebraic closure
+  of `KInf F` with the spectral norm, and `kbarΩ F ⊆ Ω F` is the algebraic closure of `k F` in it.
+* `D h`: the Carlitz factorials `D 0 = 1`, `D (h+1) = (θ^{q^{h+1}} - θ) (D h)^q`;
+  `Tpow F h = θ^{q^h}` (and `TΩ h` its image in `Ω F`); `K F r = ∏_{j<r} (T - θ^{q^j})`.
+* `omegaFrobenius r`: `x ↦ x^{q^r}` on `Ω F`; on polynomials it raises the coefficients.
+* `expOne = e_C(1) = ∑_h 1/D_h` and `H = ∏_{h≥1} (1 - θ^{1-q^h})`, as limits in `KInf F`.
+* The Carlitz period `π̃ = θ ρ / H` with `ρ^{q-1} = -θ`: `carlitzPeriodΩ ρ` in `Ω F`, and
+  `fundamentalPeriod j ρ = -ρ^q / j H` in any field `E` containing `KInf F` (the same element).
+* `hasseTheta s`: the `s`-th Hasse derivative `∂_θ^{[s]}` on `KInf F`.
+* `factorialSeriesValuesBar F`: all sums `∑_{h≥h₀} α^{q^h} R(T_h)/D_h` with `α ∈ k̄`, `R ∈ k̄(T)`.
 
-* `k F = F(θ)` and `KInf F = F((1/θ))`, the completion at infinity with `v(θ) = -1`.
-  The `k`-algebra structure on `KInf F` is `fractionAlgebra`, induced by `θ ↦ θ`.
-* `D h`: the Carlitz factorials, `D 0 = 1`, `D (h+1) = (θ^{q^{h+1}} - θ) (D h)^q`.
-* `expOne`: the Carlitz exponential at one, `e_C(1) = ∑_{h ≥ 0} 1/D_h`, as the limit
-  of its partial sums.
-* `H`: the normalized reciprocal period `∏_{h ≥ 1} (1 - θ^{1-q^h})`, as the limit
-  of its partial products.
-* `fundamentalPeriod j ρ = -ρ^q / j H`: the Carlitz period `θ (-θ)^{1/(q-1)} / H`,
-  in a field `E` with `j : KInf F →ₐ[k F] E` and `ρ^{q-1} = -θ`.
+Main theorems:
+* `theorem_1_1_general`: for `α_i ∈ k̄` and `R_i = N_i/Q ∈ k̄(T)`, the values
+  `x_i = ∑_{h≥h₀} α_i^{q^h} R_i(T_h)/D_h` are algebraically independent over `k̄` iff the
+  sequences `α_i^{q^h} K_r(T_h) R_i^{(r)}(T_h)` are linearly independent over `k̄` modulo
+  eventual equality.
+* `theorem_1_2`: `π̃` is transcendental over the field generated by all these values.
+* `trdeg_period_exp`: `trdeg_k k(π̃, e_C(α_1), …, e_C(α_t)) = t + 1` for `k`-linearly
+  independent `α_i ∈ k̄`.
+* `algebraicIndependent_expOne_H`, `algebraicIndependent_expOne_fundamentalPeriod`:
+  `e_C(1)` and `π̃` are algebraically independent over `k`, for every `q`.
+* `trdeg_period_hyperderivatives`: `trdeg_k k(π̃, e_C^{[s]}(α_i) : i ≤ t, s ≤ N) = 1 + t(N+1)`.
+* `corollary16_fundamentalPeriod`: `π̃, e_C(1), ∂_θ^{[1]} e_C(1), …, ∂_θ^{[N]} e_C(1)` are
+  algebraically independent over `k`.
+
+Each section below reproduces the needed declarations of one module of the development. Lean
+caches the auxiliary lemmas it creates for proofs nested in declarations, and each module starts
+with an empty cache; the `run_cmd` line at the start of each section clears this cache (it adds no
+declarations), so every declaration here elaborates exactly as in the development.
 -/
 
-/-
-Each section below reproduces one module of the development. Lean caches the
-auxiliary lemmas it creates for proofs nested in declarations: within one file a
-later declaration reuses an earlier lemma, while each module of the development
-starts with an empty cache. The `run_cmd` line at the start of each section clears
-this elaboration cache (it adds no declarations), so every declaration here
-elaborates exactly as in the development and Comparator sees identical constants.
--/
-
--- Carlitz factorials
-/-! Polynomial arithmetic of the Carlitz factorial. -/
+-- Foundations.Factorial
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
 
 namespace Carlitz
 
@@ -88,15 +121,23 @@ noncomputable def D : (h : ℕ) → Polynomial Fq
   | 0 => 1
   | h + 1 => bracket Fq (h + 1) * (D h) ^ (q Fq)
 
+/-- Frobenius alignment factor `K_0(T)=1`, `K_r(T)=∏_{i=0}^{r-1} (T - X^(q^i))`. -/
+noncomputable def K (Fq : Type*) [Field Fq] [Fintype Fq] (r : ℕ) : Polynomial (Polynomial Fq) :=
+  ∏ i ∈ Finset.range r, (Polynomial.X - Polynomial.C (Polynomial.X ^ (q Fq ^ i)))
+
+/-- `T_h = θ^(q^h) = X^(q^h)` as an element of `Fq[X]`. -/
+noncomputable def Tpow (Fq : Type*) [Field Fq] [Fintype Fq] (h : ℕ) : Polynomial Fq :=
+  Polynomial.X ^ (q Fq ^ h)
+
 end Carlitz
 
--- The Laurent model of the completion at infinity
+-- Foundations.LaurentModel
 run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
-/-! The Carlitz local field at infinity with local parameter `u = θ⁻¹`. -/
 
 namespace Carlitz
 
 open Polynomial WithZero Filter Topology
+
 open MonoidWithZeroHom.ValueGroup₀
 
 noncomputable section
@@ -115,9 +156,11 @@ def theta : KInf F := (u : KInf F)⁻¹
 
 abbrev w : Valuation (KInf F) (WithZero (Multiplicative ℤ)) := Valued.v
 
+theorem w_theta : w (theta : KInf F) = exp 1 := by
+  sorry
+
 def polynomialMap : A F →ₐ[F] KInf F := aeval theta
 
-/-- `P ↦ P(θ)` is injective on `F[θ]`, so it extends to `F(θ)`. -/
 theorem polynomialMap_injective : Function.Injective (polynomialMap (F := F)) := by
   sorry
 
@@ -130,15 +173,124 @@ def fractionMap : k F →ₐ[F] KInf F :=
           (mem_nonZeroDivisors_iff_ne_zero.mp hP)))
 
 end
+
 end Carlitz
 
--- The Carlitz exponential at one
+-- Algebraic.Ambient
 run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
-/-! Convergence of the factorial definition of the Carlitz exponential at one. -/
+
+namespace Carlitz
+
+noncomputable section
+
+variable {F : Type*} [Field F]
+
+/-- `Carlitz.w` on `k∞` is a rank-one valuation. -/
+noncomputable instance kInfRankOne : (w (F := F)).RankOne := by
+  have hnt : (w (F := F)).IsNontrivial := by
+    refine ⟨theta (F := F), ?_, ?_⟩
+    · rw [w_theta]; simp
+    · rw [w_theta]; simp
+  haveI : (w (F := F)).IsNontrivial := hnt
+  haveI : (w (F := F)).IsRankOneDiscrete := Valuation.IsRankOneDiscrete.mk' (v := w (F := F))
+  haveI hh : (w (F := F)).RankOne :=
+    (Valuation.IsRankOneDiscrete.rankOne (w (F := F)) (e := 2) (by norm_num))
+  exact hh
+
+/-- `k∞ = KInf F` with the rank-one nonarchimedean normed-field structure induced by
+`Carlitz.w`, compatible with `Carlitz.w`. -/
+scoped instance kInfNormedField : NontriviallyNormedField (KInf F) :=
+  Valued.toNontriviallyNormedField (KInf F) (WithZero (Multiplicative ℤ))
+
+/-- The ambient field for the algebraic track. -/
+def Ω (F : Type*) [Field F] : Type _ := AlgebraicClosure (KInf F)
+
+instance instFieldΩ : Field (Ω F) := inferInstanceAs (Field (AlgebraicClosure (KInf F)))
+
+instance : Algebra (KInf F) (Ω F) := inferInstanceAs (Algebra (KInf F) (AlgebraicClosure (KInf F)))
+
+/-- `Ω = AlgebraicClosure k∞` with Mathlib's spectral norm. -/
+instance : Algebra.IsAlgebraic (KInf F) (Ω F) := by
+  sorry
+
+instance : IsAlgClosed (Ω F) := inferInstanceAs (IsAlgClosed (AlgebraicClosure (KInf F)))
+
+scoped instance ΩnormedField : NormedField (Ω F) := spectralNorm.normedField (KInf F) (Ω F)
+
+instance : IsUltrametricDist (Ω F) :=
+  IsUltrametricDist.isUltrametricDist_of_isNonarchimedean_norm isNonarchimedean_spectralNorm
+
+/-- `k̄`, the algebraic closure of `k`. -/
+def kbar (F : Type*) [Field F] : Type _ := AlgebraicClosure (k F)
+
+instance : Field (kbar F) := inferInstanceAs (Field (AlgebraicClosure (k F)))
+
+instance : Algebra (k F) (kbar F) := inferInstanceAs (Algebra (k F) (AlgebraicClosure (k F)))
+
+/-- `k` embeds into `k∞`. -/
+noncomputable def kToKInf (F : Type*) [Field F] : k F →ₐ[F] KInf F := @Carlitz.fractionMap F _
+
+/-- The canonical `k`-algebra structure on `K_∞`. -/
+noncomputable instance kAlgebraKInf : Algebra (k F) (KInf F) := (kToKInf F).toAlgebra
+
+/-- `k` embeds into `Ω`. -/
+noncomputable def kToΩ (F : Type*) [Field F] : k F →+* Ω F :=
+  (algebraMap (KInf F) (Ω F)).comp (kToKInf F).toRingHom
+
+/-- `k` embeds into `Ω`. -/
+noncomputable instance kAlgebraΩ : Algebra (k F) (Ω F) := RingHom.toAlgebra (kToΩ F)
+
+/-- The canonical `A`-algebra structure on `Ω`, through `k`. -/
+noncomputable instance algebraAΩ : Algebra (A F) (Ω F) :=
+  ((algebraMap (k F) (Ω F)).comp (algebraMap (A F) (k F))).toAlgebra
+
+/-- The scalar tower `k ⊆ K_∞ ⊆ Ω`. -/
+instance towerKInfΩ : IsScalarTower (k F) (KInf F) (Ω F) :=
+  IsScalarTower.of_algebraMap_eq fun _ => rfl
+
+/-- The scalar tower `A ⊆ k ⊆ Ω`. -/
+instance towerAkΩ : IsScalarTower (A F) (k F) (Ω F) :=
+  IsScalarTower.of_algebraMap_eq fun _ => rfl
+
+instance : Algebra.IsAlgebraic (k F) (kbar F) :=
+  inferInstanceAs (Algebra.IsAlgebraic (k F) (AlgebraicClosure (k F)))
+
+end
+
+end Carlitz
+
+-- Hyper.HasseTheta
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
+
+namespace Carlitz
+
+open Polynomial
+
+noncomputable section
+
+variable {F : Type*} [Field F]
+
+/-- The support of the coefficients of `∂^{[s]} x` is partially well-ordered. -/
+theorem hasseTheta_isPWO (s : ℕ) (x : KInf F) :
+    (Function.support fun k : ℤ => (Ring.choose (-(k - s)) s : ℤ) • x.coeff (k - s)).IsPWO := by
+  sorry
+
+/-- The Hasse derivative `∂^{[s]}` in `θ` on `K_∞`. -/
+def hasseTheta (s : ℕ) (x : KInf F) : KInf F where
+  coeff k := (Ring.choose (-(k - s)) s : ℤ) • x.coeff (k - s)
+  isPWO_support' := hasseTheta_isPWO s x
+
+end
+
+end Carlitz
+
+-- Foundations.Exponential
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
 
 namespace Carlitz
 
 open Polynomial WithZero Filter Topology
+
 open MonoidWithZeroHom.ValueGroup₀
 
 noncomputable section
@@ -152,7 +304,6 @@ def expTerm (h : ℕ) : KInf F := (polynomialMap (D (Fq := F) h))⁻¹
 /-- Partial sums with the first n factorial terms. -/
 def E (n : ℕ) : KInf F := ∑ h ∈ Finset.range n, expTerm h
 
-/-- The partial sums of `e_C(1)` form a Cauchy sequence. -/
 theorem E_cauchy : CauchySeq (E (F := F)) := by
   sorry
 
@@ -160,15 +311,16 @@ theorem E_cauchy : CauchySeq (E (F := F)) := by
 def expOne : KInf F := (cauchySeq_tendsto_of_complete (E_cauchy (F := F))).choose
 
 end
+
 end Carlitz
 
--- The normalized reciprocal period
+-- Period.Product
 run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
-/-! Convergence of the normalized reciprocal Carlitz period product. -/
 
 namespace Carlitz
 
 open Polynomial WithZero Filter Topology
+
 open MonoidWithZeroHom.ValueGroup₀
 
 noncomputable section
@@ -181,7 +333,6 @@ variable [Fintype F]
 def Hpartial (n : ℕ) : KInf F :=
   ∏ i ∈ Finset.range n, (1 - u ^ (q F ^ (i + 1) - 1))
 
-/-- The partial products of `H` form a Cauchy sequence. -/
 theorem Hpartial_cauchy : CauchySeq (Hpartial (F := F)) := by
   sorry
 
@@ -189,40 +340,45 @@ theorem Hpartial_cauchy : CauchySeq (Hpartial (F := F)) := by
 def H : KInf F := (cauchySeq_tendsto_of_complete (Hpartial_cauchy (F := F))).choose
 
 end
+
 end Carlitz
 
--- The `k`-algebra structure on the completion
+-- Foundations.ExponentialTranscendence
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
+
 namespace Carlitz
 
 open Polynomial Filter Topology WithZero WithZeroTopology IntermediateField
+
 open MonoidWithZeroHom.ValueGroup₀
 
 noncomputable section
 
 variable {F : Type*} [Field F] [Fintype F]
 
-run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
-
 /-- The canonical scalar action of the rational-function field on its
 Laurent-series completion. -/
 @[instance_reducible]
 def fractionAlgebra : Algebra (k F) (KInf F) := (fractionMap (F := F)).toAlgebra
 
+open scoped nonZeroDivisors in
+
 end
 
 end Carlitz
 
--- The Carlitz period
+-- Period.FundamentalPeriod
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
+
 namespace Carlitz
 
 noncomputable section
 
 variable {F : Type*} [Field F] [Fintype F]
+
 variable {E : Type*} [Field E] [Algebra (k F) E]
 
 local instance fundamentalPeriodFractionAlgebra : Algebra (k F) (KInf F) := fractionAlgebra
-
-run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
 
 /-- The Carlitz period in its standard product normalization, for the chosen
 `(q-1)`st root of `-θ` in the coefficient field. -/
@@ -233,8 +389,28 @@ end
 
 end Carlitz
 
--- The main theorems
+-- Assembly.Combinations
 run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
+
+namespace Carlitz
+
+open Polynomial Filter Topology WithZero
+
+open MonoidWithZeroHom.ValueGroup₀
+
+noncomputable section
+
+variable {F : Type*} [Field F] [Fintype F]
+
+local instance assemblyFractionAlgebra : Algebra (k F) (KInf F) := fractionAlgebra
+
+end
+
+end Carlitz
+
+-- Assembly.Theorem
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
+
 namespace Carlitz
 
 open Polynomial
@@ -245,13 +421,13 @@ variable {F : Type*} [Field F] [Fintype F]
 
 local instance theoremFractionAlgebra : Algebra (k F) (KInf F) := fractionAlgebra
 
-/-- The Carlitz exponential `e_C(1)` and the normalized reciprocal period
+/-- ** The Carlitz exponential `e_C(1)` and the normalized reciprocal period
 `H` are algebraically independent over `k = F(θ)`, for every finite field `F`. -/
 theorem algebraicIndependent_expOne_H :
     AlgebraicIndependent (k F) ![expOne (F := F), H] := by
   sorry
 
-/-- `e_C(1)` and the Carlitz period `π̃` are algebraically independent
+/-- ** `e_C(1)` and the Carlitz period `π̃` are algebraically independent
 over `k`, in any field containing a chosen `(q-1)`-st root of `-θ`, with `π̃` given by
 the standard product normalization. -/
 theorem algebraicIndependent_expOne_fundamentalPeriod {E : Type*} [Field E] [Algebra (k F) E]
@@ -262,3 +438,256 @@ theorem algebraicIndependent_expOne_fundamentalPeriod {E : Type*} [Field E] [Alg
 end
 
 end Carlitz
+
+-- Algebraic.DenomIntegral
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
+
+namespace Carlitz
+
+open Polynomial
+
+noncomputable section
+
+variable {F : Type*} [Field F] [Fintype F]
+
+attribute [local instance] algebraAΩ
+
+/-- `F → Ω` through `K_∞`. -/
+local instance algebraFΩ : Algebra F (Ω F) :=
+  ((algebraMap (KInf F) (Ω F)).comp (algebraMap F (KInf F))).toAlgebra
+
+/-- The `q^r`-power Frobenius of `Ω`. -/
+def omegaFrobenius (r : ℕ) : Ω F →ₐ[F] Ω F :=
+  (FiniteField.frobeniusAlgHom F (Ω F)) ^ r
+
+end
+
+end Carlitz
+
+-- Algebraic.Good
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
+
+namespace Carlitz
+
+open Polynomial
+
+noncomputable section
+
+variable {F : Type*} [Field F]
+
+attribute [local instance] kInfNormedField ΩnormedField algebraAΩ
+
+/-- `θ` in `Ω`. -/
+def thetaΩ : Ω F := algebraMap (A F) (Ω F) X
+
+variable [Fintype F]
+
+end
+
+end Carlitz
+
+-- Hyper.Corollary16Period
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
+
+namespace Carlitz
+
+open Polynomial
+
+noncomputable section
+
+variable {F : Type*} [Field F] [Fintype F]
+
+attribute [local instance] assemblyFractionAlgebra
+
+/-- **Corollary 6 with `π̃`.** -/
+theorem corollary16_fundamentalPeriod {E : Type*} [Field E] [Algebra (k F) E] (N : ℕ)
+    (j : KInf F →ₐ[k F] E) (ρ : E) (hρ : ρ ^ (q F - 1) = -algebraMap (k F) E RatFunc.X) :
+    AlgebraicIndependent (k F) (fun o : Option (Fin (N + 1)) =>
+      o.elim (fundamentalPeriod j ρ) (fun s => j (hasseTheta (s : ℕ) (expOne (F := F))))) := by
+  sorry
+
+end
+
+end Carlitz
+
+-- Algebraic.AlgPeriodMatrix
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
+
+namespace Carlitz
+
+open Polynomial Filter Topology
+
+noncomputable section
+
+variable {F : Type*} [Field F] [Fintype F]
+
+attribute [local instance] kInfNormedField ΩnormedField algebraAΩ algebraFΩ
+
+namespace AlgKernelRel
+
+/-- `ι: K∞ → Ω`. -/
+abbrev ιK : KInf F →+* Ω F := algebraMap (KInf F) (Ω F)
+
+variable (L ν D g : ℕ) (Γ : Finset ℕ) (B T : ℕ)
+
+variable {L ν D g Γ B T}
+
+end AlgKernelRel
+
+end
+
+end Carlitz
+
+-- Algebraic.AlgTheorem12Full
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
+
+namespace Carlitz
+
+open Polynomial Filter Topology
+
+noncomputable section
+
+variable {F : Type*} [Field F] [Fintype F]
+
+attribute [local instance] kInfNormedField ΩnormedField algebraAΩ algebraFΩ
+
+/-- `T_h ∈ Ω`. -/
+def TΩ (h : ℕ) : Ω F := algebraMap (A F) (Ω F) (Tpow F h)
+
+end
+
+end Carlitz
+
+-- Algebraic.AlgTheorem11Bar
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
+
+namespace Carlitz
+
+open Polynomial Filter Topology
+
+noncomputable section
+
+variable {F : Type*} [Field F] [Fintype F]
+
+attribute [local instance] kInfNormedField ΩnormedField algebraAΩ algebraFΩ
+
+/-- `k̄ ⊆ Ω`. -/
+abbrev kbarΩ (F : Type*) [Field F] [Fintype F] : IntermediateField (k F) (Ω F) :=
+  algebraicClosure (k F) (Ω F)
+
+end
+
+end Carlitz
+
+-- Algebraic.AlgTheorem12Bar
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
+
+namespace Carlitz
+
+open Polynomial Filter Topology
+
+noncomputable section
+
+variable {F : Type*} [Field F] [Fintype F]
+
+attribute [local instance] kInfNormedField ΩnormedField algebraAΩ algebraFΩ
+
+variable (F) in
+/-- All factorial series values `S_α(N/Q)` with `α ∈ k̄` and `N, Q ∈ k̄[T]`. -/
+def factorialSeriesValuesBar : Set (Ω F) :=
+  {x | ∃ (α : Ω F) (N Q : Polynomial (Ω F)) (h₀ : ℕ),
+    IsAlgebraic (k F) α ∧ (∀ n, IsAlgebraic (k F) (N.coeff n)) ∧
+    (∀ n, IsAlgebraic (k F) (Q.coeff n)) ∧ (∀ h ≥ h₀, Q.eval (TΩ h) ≠ 0) ∧
+    HasSum (fun h => α ^ (q F ^ (h + h₀)) * N.eval (TΩ (h + h₀)) /
+      (Q.eval (TΩ (h + h₀)) * algebraMap (A F) (Ω F) (D (Fq := F) (h + h₀)))) x}
+
+end
+
+end Carlitz
+
+-- Algebraic.MainTheorems
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
+
+namespace Carlitz
+
+open Polynomial Filter Topology
+
+noncomputable section
+
+variable {F : Type*} [Field F] [Fintype F]
+
+attribute [local instance] kInfNormedField ΩnormedField algebraAΩ algebraFΩ
+
+/-- The Carlitz period `π̃ = θ ρ / H`, `ρ = (-θ)^{1/(q-1)}`. -/
+def carlitzPeriodΩ (ρ : Ω F) : Ω F := thetaΩ * ρ / AlgKernelRel.ιK (H (F := F))
+
+/-- **Theorem 1, literally**: `α_i ∈ k̄`, `R_i = N_i/Q ∈ k̄(T)` (`N_i, Q ∈ k̄[T]`),
+`x_i = S_{α_i}(R_i) = ∑_{h ≥ h₀} α_i^{q^h} R_i(T_h)/D_h`. Then `x_1, …, x_t` are algebraically
+independent over `k̄` iff the sequences `F_{i,r}(h) = α_i^{q^h} K_r(T_h) R_i^{(r)}(T_h)`
+(`R^{(r)} = N^{(r)}/Q^{(r)}`, coefficients raised to the power `q^r`) are linearly independent over
+`k̄` modulo eventual equality. -/
+theorem theorem_1_1_general {t : ℕ} (N : Fin t → Polynomial (Ω F))
+    (hN : ∀ i j, IsAlgebraic (k F) ((N i).coeff j)) (Q : Polynomial (Ω F))
+    (hQ : ∀ j, IsAlgebraic (k F) (Q.coeff j)) (h₀ : ℕ) (hQh : ∀ h ≥ h₀, Q.eval (TΩ h) ≠ 0)
+    (α : Fin t → Ω F) (hα : ∀ i, IsAlgebraic (k F) (α i)) (x : Fin t → Ω F)
+    (hx : ∀ i, HasSum (fun h => α i ^ (q F ^ (h + h₀)) * (N i).eval (TΩ (h + h₀)) /
+      (Q.eval (TΩ (h + h₀)) * algebraMap (A F) (Ω F) (D (Fq := F) (h + h₀)))) (x i)) :
+    AlgebraicIndependent (kbarΩ F) x ↔
+      ∀ (s : Finset (Fin t × ℕ)) (c : Fin t × ℕ → Ω F), (∀ y, IsAlgebraic (k F) (c y)) →
+        (∀ᶠ h in atTop, ∑ y ∈ s, c y * (α y.1 ^ (q F ^ h) *
+          (algebraMap (A F) (Ω F) ((K F y.2).eval (Tpow F h)) *
+            ((N y.1).map (omegaFrobenius (F := F) y.2).toRingHom).eval (TΩ h) /
+              (Q.map (omegaFrobenius (F := F) y.2).toRingHom).eval (TΩ h))) = 0) →
+        ∀ y ∈ s, c y = 0 := by
+  sorry
+
+/-- **Theorem 2**: `π̃` is transcendental over the field generated over `k` by all
+Carlitz factorial series values `S_α(R)`, `α ∈ k̄`, `R ∈ k̄(T)` (equivalently over
+`E = k̄(S_α(R))`, which is algebraic over it). -/
+theorem theorem_1_2 {ρ : Ω F} (hρ : ρ ^ (q F - 1) = -thetaΩ) :
+    Transcendental (IntermediateField.adjoin (k F) (factorialSeriesValuesBar F))
+      (carlitzPeriodΩ ρ) := by
+  sorry
+
+end
+
+end Carlitz
+
+-- Main
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env fun _ => {}
+
+namespace Carlitz
+
+open Polynomial Filter Topology
+
+noncomputable section
+
+variable {F : Type*} [Field F] [Fintype F]
+
+/-- **Theorem 4.** For `α_1, …, α_t ∈ k̄` linearly independent over `k`, with
+`x_i = e_C(α_i) = ∑_h α_i^{q^h}/D_h`, `trdeg_k k(π̃, x_1, …, x_t) = t + 1`. -/
+theorem trdeg_period_exp {t : ℕ} (α : Fin t → Ω F) (hα : ∀ i, IsAlgebraic (k F) (α i))
+    (hind : LinearIndependent (k F) α) {ρ : Ω F} (hρ : ρ ^ (q F - 1) = -thetaΩ)
+    (x : Fin t → Ω F)
+    (hx : ∀ i, HasSum (fun h => α i ^ (q F ^ h) / algebraMap (A F) (Ω F) (D (Fq := F) h)) (x i)) :
+    Algebra.trdeg (k F) (IntermediateField.adjoin (k F)
+      (Set.range fun o : Option (Fin t) => o.elim (carlitzPeriodΩ ρ) x)) = t + 1 := by
+  sorry
+
+/-- **Theorem 5.** For `α_1, …, α_t ∈ k̄` linearly independent over `k` and `N ≥ 0`, with
+`x_{i,s} = e_C^{[s]}(α_i) = ∑_h α_i^{q^h} ∂_θ^{[s]}(1/D_h)` (the coefficient hyperderivatives),
+`trdeg_k k(π̃, x_{i,s} : i ≤ t, s ≤ N) = 1 + t(N + 1)`. -/
+theorem trdeg_period_hyperderivatives {t : ℕ} (α : Fin t → Ω F)
+    (hα : ∀ i, IsAlgebraic (k F) (α i)) (hind : LinearIndependent (k F) α) (N : ℕ) {ρ : Ω F}
+    (hρ : ρ ^ (q F - 1) = -thetaΩ) (x : Fin t × Fin (N + 1) → Ω F)
+    (hx : ∀ y : Fin t × Fin (N + 1), HasSum (fun h => α y.1 ^ (q F ^ h) *
+      algebraMap (KInf F) (Ω F) (hasseTheta (y.2 : ℕ) (polynomialMap (D (Fq := F) h))⁻¹)) (x y)) :
+    Algebra.trdeg (k F) (IntermediateField.adjoin (k F)
+      (Set.range fun o : Option (Fin t × Fin (N + 1)) => o.elim (carlitzPeriodΩ ρ) x)) =
+      1 + t * (N + 1) := by
+  sorry
+
+end
+
+end Carlitz
+

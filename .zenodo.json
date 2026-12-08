@@ -1,0 +1,32 @@
+{
+  "title": "Algebraic Independence of Carlitz Factorial Series and the Carlitz Period",
+  "upload_type": "software",
+  "description": "<p>A Lean 4 / Mathlib formalization of a general theory of algebraic independence for <strong>Carlitz factorial series</strong>, and of its consequences for the Carlitz exponential and the Carlitz period. In particular, the Carlitz exponential value e<sub>C</sub>(1) and the Carlitz period π̃ are algebraically independent over F<sub>q</sub>(θ) for <strong>every</strong> finite field F<sub>q</sub>, including the case q = 2 left open by Denis.</p>",
+  "creators": [
+    {
+      "name": "Todorov, Aleksandar",
+      "orcid": "0009-0004-3669-7521"
+    }
+  ],
+  "license": "apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formalization",
+    "Carlitz module",
+    "Drinfeld modules",
+    "transcendence",
+    "algebraic independence",
+    "function fields",
+    "Carlitz exponential",
+    "hyperderivatives"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/atodorov284/carlitz-independence",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ]
+}

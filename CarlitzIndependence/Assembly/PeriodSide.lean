@@ -8,7 +8,7 @@ public import CarlitzIndependence.Assembly.Relation
 
 @[expose] public section
 
-/-! # The aligned period side at the scale of the informal proof, (5)
+/-! # The aligned period side 
 
 For the factorial index `n` put `m = n + ⌊log_q n⌋` and `M = q^(m+1)`, so that
 `n q^n < M ≤ q n q^n`. For a Frobenius offset `r ≤ m` the prefix
@@ -98,7 +98,7 @@ theorem hasSum_periodTerm (b r n : ℕ) (hr : r ≤ scaleIndex F n) :
   exact (NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero
     (by simpa [Nat.cofinite_eq_atTop] using tendsto_zero_of_w_le_neg_index hle)).hasSum
 
-/-- The informal proof, (6) at the common scale `M`. -/
+/-- At the common scale `M`. -/
 theorem H_pow_eq_prefix_mul_tail (b r n : ℕ) (hr : r ≤ scaleIndex F n) :
     ((H (F := F)) ^ (q F ^ r)) ^ b = prefixPow n r ^ b * periodTail b r n := by
   rw [H_pow_eq_aligned_period_tail (scaleIndex F n - r) r b, prefixPow, periodTail]

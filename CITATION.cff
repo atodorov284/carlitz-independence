@@ -4,17 +4,23 @@ message: >-
 type: software
 title: "Algebraic Independence of Carlitz Factorial Series and the Carlitz Period"
 abstract: >-
-  A Lean 4 / Mathlib formalization proving that the Carlitz exponential value
-  e_C(1) and the Carlitz period are algebraically independent over F_q(θ) for
-  every finite field F_q, including characteristic two. Kernel-checked with no
-  sorry; the main theorems depend only on propext, Classical.choice and Quot.sound.
-  The Lean code was written under the author's direction by AI agents: Claude Code
-  (Anthropic, Claude Opus 5.5), OpenAI Codex (GPT-6.2) and Seaglass (opencode).
+  A Lean 4 / Mathlib formalization of a general theory of algebraic independence
+  for Carlitz factorial series ∑ α^{q^h} R(θ^{q^h})/D_h with α algebraic and R a
+  rational function over the algebraic closure of F_q(θ): a criterion for their
+  algebraic independence, and the transcendence of the Carlitz period over the
+  field they generate. Consequences include the algebraic independence of the
+  Carlitz exponential value e_C(1) and the Carlitz period over F_q(θ) for every
+  finite field F_q, including characteristic two, the transcendence degree of the
+  Carlitz period together with exponential values at linearly independent
+  algebraic arguments and their coefficient hyperderivatives, and the
+  Denis–Schanuel conjecture on the algebraic numbers plus the k-multiples of the
+  period. Kernel-checked with no sorry with the main theorems depending only on propext,
+  Classical.choice and Quot.sound.
 authors:
   - given-names: Aleksandar
     family-names: Todorov
     orcid: "https://orcid.org/0009-0004-3669-7521"
-version: "0.1.2"
+version: "0.2.0"
 doi: "10.5281/zenodo.24851895"
 identifiers:
   - type: doi
@@ -23,7 +29,7 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24851896"
     description: "Version v0.1.0 (later versions are listed under the concept DOI)"
-date-released: "2026-12-05"
+date-released: "2026-12-08"
 license: Apache-2.0
 repository-code: "https://github.com/atodorov284/carlitz-independence"
 url: "https://github.com/atodorov284/carlitz-independence"
@@ -36,3 +42,5 @@ keywords:
   - transcendence
   - algebraic independence
   - function fields
+  - Carlitz exponential
+  - hyperderivatives

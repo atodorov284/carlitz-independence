@@ -7,7 +7,7 @@ public import CarlitzIndependence.Period.Product
 /-!
 # The period limit is a unit
 
-the informal proof, §2.  `H` is the limit of `Hpartial`, every `Hpartial n` has valuation
+`H` is the limit of `Hpartial`, every `Hpartial n` has valuation
 `w = 1` (`w_Hpartial`), and the valuation `w` on `KInf F = LaurentSeries F` is
 continuous (`Valued.continuous_valuation`).  Hence `w H = 1`, in particular
 `H ≠ 0`.

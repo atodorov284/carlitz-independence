@@ -9,7 +9,7 @@ public import Mathlib.Data.Fin.Tuple.Sort
 
 /-! # Dominant determinant block allocation
 
-In the informal proof, the exponent of a determinant term is the
+The exponent of a determinant term is the
 weighted sum of its column indices, times a common scale. Index the rows in
 block order. A permutation assigning rows to columns attains the largest
 exponent exactly when it preserves the block label of every column.

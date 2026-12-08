@@ -4,7 +4,7 @@ public import CarlitzIndependence.Assembly.Auxiliary
 
 @[expose] public section
 
-/-! # The exponential part and all cross terms (the informal proof, §8)
+/-! # The exponential part and all cross terms
 
 Split each aligned exponential error at factorial index `n + g` and each
 period tail at the first surviving index `ν`. The product of the early error

@@ -5,7 +5,7 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
-/-! # Elementary growth estimates for the main argument
+/-! # Elementary growth estimates for  assembly
 
 The cutoff `L` is chosen so that an exponential lower bound for the first
 surviving period index beats a quadratic denominator count, and the scale

@@ -6,12 +6,12 @@ public import CarlitzIndependence.LinearAlgebra.CofactorBound
 
 @[expose] public section
 
-/-! # The simultaneous cancellation matrix of the informal proof, §§6–7
+/-! # The simultaneous cancellation matrix 
 
 Rows come in blocks. Block `0` holds the target row and the period rows
 `(b, p)`, `b ∈ I₊`, `1 ≤ p + 1 ≤ L`. Block `j + 1`, `j < g`, holds one
 exponential row for each basis vector `η_{b,a}` of
-`V_b = span_F {ρ_{b,t} θ^i : t ≤ J, i ≤ L}`, where `ρ_{b,t}` are the
+`V_b = span_F {ρ_{b,t} θ^i: t ≤ J, i ≤ L}`, where `ρ_{b,t}` are the
 coefficients of `R_b`. Column `r` is the `r`-th Frobenius coordinate.
 
 The cofactor vector of the target row annihilates all other rows, its
@@ -100,7 +100,6 @@ def rowRank (L b : ℕ) : ℕ := Module.finrank F (R.rowSpace L b)
 def rowBasis (L b : ℕ) : Module.Basis (Fin (R.rowRank L b)) F (R.rowSpace L b) :=
   Module.finBasis F (R.rowSpace L b)
 
-/-- The informal proof, (8). -/
 theorem rowRank_le (L b : ℕ) : R.rowRank L b ≤ (R.J + 1) * (L + 1) := by
   classical
   exact (finrank_span_finset_le_card _).trans (Finset.card_image_le.trans (by simp))
@@ -301,7 +300,7 @@ def targetIdx (L g : ℕ) : Fin (R.dim L g + 1) := R.rowEquiv L g (Sum.inl none)
 def coeffVec (L ν g n : ℕ) (r : Fin (R.dim L g + 1)) : KInf F :=
   (u : KInf F) ^ (q F ^ n * R.normExp L g) * cofactor (R.mat L ν g n) (R.targetIdx L g) r
 
-/-- The informal proof, (9): `c` annihilates every row except the target row. -/
+/-- `c` annihilates every row except the target row. -/
 theorem sum_entry_mul_coeffVec (L ν g n : ℕ) (x : R.Row L g) (hx : x ≠ Sum.inl none) :
     ∑ r : Fin (R.dim L g + 1), R.entry L ν g n x r.val * R.coeffVec L ν g n r = 0 := by
   have hk : R.rowEquiv L g x ≠ R.targetIdx L g := fun h => hx ((R.rowEquiv L g).injective h)

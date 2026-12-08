@@ -2,12 +2,24 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Carlitz.algebraicIndependent_expOne_H",
+    "Carlitz.theorem_1_1_general",
+    "Carlitz.theorem_1_2",
+    "Carlitz.trdeg_period_exp",
     "Carlitz.algebraicIndependent_expOne_fundamentalPeriod",
+    "Carlitz.algebraicIndependent_expOne_H",
+    "Carlitz.trdeg_period_hyperderivatives",
+    "Carlitz.corollary16_fundamentalPeriod",
     "Carlitz.polynomialMap_injective",
     "Carlitz.E_cauchy",
-    "Carlitz.Hpartial_cauchy"
+    "Carlitz.Hpartial_cauchy",
+    "Carlitz.w_theta",
+    "Carlitz.instIsAlgebraicKInfΩ",
+    "Carlitz.hasseTheta_isPWO"
   ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }

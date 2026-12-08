@@ -5,7 +5,7 @@ public import CarlitzIndependence.Cancellation.DeterminantDenominator
 
 @[expose] public section
 
-/-! # The auxiliary value: exact valuation and common denominator (the informal proof, (11)–(12))
+/-! # The auxiliary value: exact valuation and common denominator–(12))
 
 Every matrix entry and every aligned sum `A_r` has the single denominator
 `δ_n = D_n θ^{BM}`. Hence `x_n` has denominator `θ^{C_n} δ_n^{d+1}`, whose degree is
@@ -157,7 +157,7 @@ theorem hasDenom_coeffVec (L ν g n : ℕ) (hn : R.dim L g + R.J ≤ n)
   simp only [map_mul, map_pow, map_neg, map_one, hX, theta, inv_pow]
   field_simp
 
-/-- The informal proof, (12): the auxiliary value has the explicit common denominator. -/
+/-- The auxiliary value has the explicit common denominator. -/
 theorem hasDenom_aux (L ν g n : ℕ) (hn : R.dim L g + R.J ≤ n) :
     HasDenom (X ^ (q F ^ n * R.normExp L g) * R.rowDenom n ^ (R.dim L g + 1))
       (R.aux L ν g n) := by

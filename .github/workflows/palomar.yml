@@ -25,9 +25,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Check Lean source requirements
-        run: python3 scripts/check-lean-sources.py
+        run: python3 .github/scripts/check-lean-sources.py
       - name: Validate formalization.yaml
-        run: ruby scripts/validate-formalization.rb formalization.yaml
+        run: ruby .github/scripts/validate-formalization.rb formalization.yaml
 
   comparator:
     name: Check statement against solution
@@ -38,7 +38,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Check Lean source requirements before builds
-        run: python3 scripts/check-lean-sources.py
+        run: python3 .github/scripts/check-lean-sources.py
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
           build: false
@@ -48,4 +48,4 @@ jobs:
           sudo apt-get install -y -qq bubblewrap >/dev/null
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Run the toolchain's lake comparator
-        run: ./scripts/verify-comparator.sh
+        run: ./.github/scripts/verify-comparator.sh

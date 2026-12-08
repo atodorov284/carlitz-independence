@@ -6,7 +6,7 @@ public import CarlitzIndependence.Foundations.ExponentialTail
 
 /-! # The surviving coefficient controls valuation
 
-This is the valuation comparison in the informal proof, §8. The auxiliary matrix
+This is the valuation comparison. The auxiliary matrix
 supplies exact zeros at the initial indices and a nonzero limiting
 coefficient at the first surviving index.
 -/

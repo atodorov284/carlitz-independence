@@ -6,7 +6,7 @@ public import CarlitzIndependence.Foundations.ExponentialTranscendence
 
 @[expose] public section
 
-/-! # From a minimal period relation to the engine (the informal proof, §3)
+/-! # From a minimal period relation to the engine
 
 A relation `P(e, H) = 0` whose `e`-exponents are `0` or powers of `q` is turned
 into `AffineData` by clearing denominators. Taking `P` of least `H`-degree gives
@@ -81,7 +81,7 @@ theorem aevalTower_eq_sum (e x : KInf F) (P : Polynomial (Polynomial (k F))) (s 
   intro b _ hb
   rw [notMem_support_iff.mp hb, map_zero, zero_mul]
 
-/-- The informal proof, §§3–10: an affine period relation between `e` and `H` is impossible,
+/-- An affine period relation between `e` and `H` is impossible,
 provided `H` is transcendental or the relation has no exponential part. -/
 theorem false_of_periodRelation {allowed : ℕ → Prop}
     (hallowed : ∀ j, allowed j → AffineExponent F j)

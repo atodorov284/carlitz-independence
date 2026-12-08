@@ -1,7 +1,8 @@
 title: Carlitz Independence
 description: >-
-  A Lean 4 formalization of the algebraic independence of the Carlitz exponential
-  value and the Carlitz period, for every finite field.
+  A Lean 4 formalization of the algebraic independence of Carlitz factorial series
+  and the Carlitz period, including the algebraic independence of the Carlitz
+  exponential value and the Carlitz period for every finite field.
 theme: minima
 markdown: kramdown
 github_username: atodorov284

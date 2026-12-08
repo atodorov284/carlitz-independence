@@ -4,7 +4,7 @@ public import CarlitzIndependence.Assembly.Denominator
 
 @[expose] public section
 
-/-! # The cancellation engine of the informal proof, §§6–10
+/-! # The cancellation engine 
 
 No affine Frobenius-linear relation `∑_{b ∈ I} S_b(e) H^b = 0` can have
 `k`-linearly independent positive-degree terms `S_b(e) H^b`, provided either `H` is
@@ -28,7 +28,6 @@ namespace AffineData
 
 variable (R : AffineData F)
 
-/-- The informal proof, (11). -/
 theorem eventually_w_aux (L ν g : ℕ) (h0 : 0 ∉ R.Iplus) (hν : ν ≠ 0) (hg : ν + 1 ≤ q F ^ g)
     (hlow : ∀ l < ν, ∀ b ∈ R.Iplus, (periodCoeff F b l).natDegree ≤ L)
     (hlowI : ∀ l < ν, ∀ b ∈ R.I, (periodCoeff F b l).natDegree ≤ L)
@@ -43,7 +42,7 @@ theorem eventually_w_aux (L ν g : ℕ) (h0 : 0 ∉ R.Iplus) (hν : ν ≠ 0) (h
   have h2' : w (R.auxExp L ν g n) < w (R.auxPer L ν g n) := by rw [h1]; exact h2
   rw [R.aux_eq L ν g n h3 hrel, w.map_add_eq_of_lt_left h2', h1]
 
-/-- The informal proof, §10: the valuation and the denominator are incompatible. -/
+/-- The valuation and the denominator are incompatible. -/
 theorem false_of_aux (L ν g : ℕ) (cl : ℤ)
     (hbig : (R.dim L g + 1) * (R.maxDeg + 1) < ν)
     (hval : ∀ᶠ n in atTop, w (R.aux L ν g n) = exp (cl - (scale F n * ν : ℕ))) : False := by
@@ -118,7 +117,7 @@ theorem dim_le (L g Bp : ℕ) (hIplus : ∀ b ∈ R.Iplus, 1 ≤ b ∧ b ≤ Bp)
   rw [dim, Fintype.card_prod, Fintype.card_fin, Fintype.card_coe]
   exact Nat.add_le_add (Nat.mul_le_mul_right _ hcardP) (Nat.mul_le_mul_left _ hE)
 
-/-- The cancellation engine: the informal proof, §§5–10 for a given affine relation. -/
+/-- The cancellation engine:  for a given affine relation. -/
 theorem false_of_relation (h0 : 0 ∉ R.Iplus) (hne : R.Iplus.Nonempty)
     (hrel : ∑ b ∈ R.I, R.value b * H ^ b = 0)
     (hind : LinearIndependent (k F) (fun b : {b // b ∈ R.Iplus} => R.value b * H ^ (b : ℕ)))

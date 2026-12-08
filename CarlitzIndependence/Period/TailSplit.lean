@@ -130,7 +130,7 @@ theorem tendsto_periodTrunc_eval (n r b : ℕ) :
     (tendsto_const_nhds (x := ∑' l, f l) (f := atTop))
   simpa [f] using hlim
 
-/-- The informal proof, equation (6), written with prefix length `n` and Frobenius
+/-- Written with prefix length `n` and Frobenius
 offset `r`. In particular `n = m - r` gives the common tail scale. -/
 theorem H_pow_eq_aligned_period_tail (n r b : ℕ) :
     ((H (F := F)) ^ (q F ^ r)) ^ b =

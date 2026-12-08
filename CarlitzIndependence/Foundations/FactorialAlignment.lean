@@ -25,7 +25,7 @@ lemma sub_pow_card_pow (a b : Polynomial Fq) (m : ℕ) :
   let _ : ExpChar (Polynomial Fq) p := ExpChar.prime hp.out
   simpa using (sub_pow_expChar_pow (R := Polynomial Fq) a b (p := p) (n := (n : ℕ) * m))
 
-/-- Evaluation of `K_r` at `T_h = X^(q^h)` gives the product used in the informal proof (4). -/
+/-- Evaluation of `K_r` at `T_h = X^(q^h)` gives the product used in note_15 (4). -/
 noncomputable def Kr_eval (Fq : Type*) [Field Fq] [Fintype Fq] (r h : ℕ) : Polynomial Fq :=
   ∏ i ∈ Finset.range r, (Tpow Fq h - Polynomial.X ^ (q Fq ^ i))
 
@@ -36,7 +36,7 @@ lemma Kr_eval_eq (r h : ℕ) :
 theorem eval_K (r h : ℕ) : (K Fq r).eval (Tpow Fq h) = Kr_eval Fq r h := by
   simp [K, Kr_eval, Polynomial.eval_prod]
 
-/-- Core factorial identity (the informal proof eq. (factorial formula)):
+/-- Core factorial identity (note_15 eq. (factorial formula)):
 `D_h = D_{h-r}^{q^r} * K_r(T_h)` for `r ≤ h`. -/
 lemma bracket_frobenius (m r : ℕ) :
     (bracket Fq m) ^ ((q Fq) ^ r) = Tpow Fq (m + r) - Polynomial.X ^ ((q Fq) ^ r) := by
@@ -44,7 +44,7 @@ lemma bracket_frobenius (m r : ℕ) :
   simp only [bracket, q, Tpow]
   -- use sub_pow_card_pow style? but we have q Fq = Fintype.card Fq
   have hsub := sub_pow_card_pow (Fq := Fq) (a := Polynomial.X ^ (Fintype.card Fq ^ m)) (b := Polynomial.X) r
-  -- hsub : (X^(card^m) - X)^(card^r) = (X^(card^m))^(card^r) - X^(card^r)
+  -- hsub: (X^(card^m) - X)^(card^r) = (X^(card^m))^(card^r) - X^(card^r)
   -- also (X^(card^m))^(card^r) = X^(card^m * card^r) = X^(card^(m+r))
   simpa [pow_mul, ← pow_add, ← pow_mul, Nat.add_comm] using hsub
 
@@ -93,7 +93,7 @@ theorem D_factorial_identity (h r : ℕ) (hr : r ≤ h) :
       rw [hK]
       ring
 
-/-- Shared denominator property (the informal proof eq. (2)):
+/-- Shared denominator property (note_15 eq. (2)):
 `D_{n-r-j}^{q^(r+j)}` divides `D_n` in `Fq[X]` when indices are in range.
 Stated as an existence of a polynomial multiplier. -/
 theorem D_denom_divides (n r j : ℕ) (h : r + j ≤ n) :
