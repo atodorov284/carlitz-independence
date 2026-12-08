@@ -26,7 +26,7 @@ $P \in \mathbb{Q}[X, Y]$. This is a special case of Schanuel's conjecture, which
 for all $\mathbb{Q}$-linearly independent complex numbers $z_1, \ldots, z_n$,
 
 $$
-\operatorname{trdeg}_{\mathbb{Q}} \mathbb{Q}\bigl(z_1, \ldots, z_n, \exp(z_1), \ldots, \exp(z_n)\bigr) \geq n.
+\mathrm{trdeg}_{\mathbb{Q}} \mathbb{Q}\bigl(z_1, \ldots, z_n, \exp(z_1), \ldots, \exp(z_n)\bigr) \geq n.
 $$
 
 There is an analogous theory over function fields of positive characteristic, in which the
@@ -56,7 +56,7 @@ Carlitz exponential it asserts that for all $k$-linearly independent
 $u_1, \ldots, u_t \in \mathbb{C}_\infty$,
 
 $$
-\operatorname{trdeg}_k k\bigl(u_1, \ldots, u_t, e_C(u_1), \ldots, e_C(u_t)\bigr) \geq t.
+\mathrm{trdeg}_k k\bigl(u_1, \ldots, u_t, e_C(u_1), \ldots, e_C(u_t)\bigr) \geq t.
 $$
 
 When the $u_i$ are algebraic over $k$, this **Denis–Schanuel conjecture** follows from Thiery's
@@ -137,13 +137,13 @@ raises the transcendence degree of any finite family of such values by one.
 
 As applications:
 
-**Theorem 3.** For every prime power $q$, $\operatorname{trdeg}_k k\bigl(e_C(1), \widetilde{\pi}\bigr) = 2$.
+**Theorem 3.** For every prime power $q$, $\mathrm{trdeg}_k k\bigl(e_C(1), \widetilde{\pi}\bigr) = 2$.
 
 **Theorem 4.** If $\alpha_1, \ldots, \alpha_t \in \overline{k}$ are linearly independent over $k$,
 then
 
 $$
-\operatorname{trdeg}_k k\bigl(\widetilde{\pi}, e_C(\alpha_1), \ldots, e_C(\alpha_t)\bigr) = t + 1.
+\mathrm{trdeg}_k k\bigl(\widetilde{\pi}, e_C(\alpha_1), \ldots, e_C(\alpha_t)\bigr) = t + 1.
 $$
 
 Consequently the Denis–Schanuel conjecture holds on the whole $k$-vector space
@@ -162,25 +162,25 @@ $\partial_\theta^{[s]}$.
 and $N \geq 0$, then
 
 $$
-\operatorname{trdeg}_k k\bigl(\widetilde{\pi}, \{ e_C^{[s]}(\alpha_i) : 1 \leq i \leq t,\ 0 \leq s \leq N \}\bigr) = 1 + t(N + 1).
+\mathrm{trdeg}_k k\bigl(\widetilde{\pi}, \{ e_C^{[s]}(\alpha_i) : 1 \leq i \leq t,\ 0 \leq s \leq N \}\bigr) = 1 + t(N + 1).
 $$
 
 **Corollary 6.** For every prime power $q$ and every $N \geq 0$,
 
 $$
-\operatorname{trdeg}_k k\bigl(\widetilde{\pi}, e_C(1), \partial_\theta^{[1]} e_C(1), \ldots, \partial_\theta^{[N]} e_C(1)\bigr) = N + 2.
+\mathrm{trdeg}_k k\bigl(\widetilde{\pi}, e_C(1), \partial_\theta^{[1]} e_C(1), \ldots, \partial_\theta^{[N]} e_C(1)\bigr) = N + 2.
 $$
 
 The development also proves the following.
 
 * **Corollary 7 (transcendence degrees).** For values $x_1, \ldots, x_t$ as in Theorem 1,
-  $\operatorname{trdeg}_k k(x_1, \ldots, x_t) = d$ and
-  $\operatorname{trdeg}_k k(\widetilde{\pi}, x_1, \ldots, x_t) = d + 1$, where $d$ is the largest
+  $\mathrm{trdeg}_k k(x_1, \ldots, x_t) = d$ and
+  $\mathrm{trdeg}_k k(\widetilde{\pi}, x_1, \ldots, x_t) = d + 1$, where $d$ is the largest
   size of a subfamily satisfying the criterion of Theorem 1. A dependent family satisfies a
   nontrivial affine $q$-linear relation over $\overline{k}$.
 * **Corollary 8 (Denis–Schanuel on $\overline{k} + k\widetilde{\pi}$).** For
   $u_i = \alpha_i + c_i \widetilde{\pi}$ with $\alpha_i \in \overline{k}$ and $c_i \in k$,
-  $\operatorname{trdeg}_k k\bigl(u_1, \ldots, u_t, e_C(u_1), \ldots, e_C(u_t)\bigr)$ equals $r$ if
+  $\mathrm{trdeg}_k k\bigl(u_1, \ldots, u_t, e_C(u_1), \ldots, e_C(u_t)\bigr)$ equals $r$ if
   all $c_i = 0$ and $r + 1$ otherwise, where $r$ is the dimension of the $k$-span of the
   $\alpha_i$.
 * **Corollary 9 (total derivatives).** For $\alpha$ separable over $k$, the Hasse derivative
