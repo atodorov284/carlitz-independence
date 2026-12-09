@@ -9,6 +9,10 @@ Carlitz period. In particular, the Carlitz exponential value $e_C(1)$ and the Ca
 $\widetilde{\pi}$ are algebraically independent over $\mathbb{F}_q(\theta)$ for **every** finite
 field $\mathbb{F}_q$, including the case $q = 2$ left open by Denis.
 
+The paper describing these results is available as a preprint:
+A. Todorov, *Algebraic Independence of Carlitz Factorial Series and the Carlitz Period*,
+Hexagon preprint [hexagon:2612.00927v1](https://hexagonmath.org/2612.00927v1) (2026).
+
 > **Status: pre-release.** The proofs are complete and kernel-checked, with no `sorry`
 > and only the standard axioms (see [Verification](#verification)).
 
@@ -368,7 +372,19 @@ template (CI and GitHub Pages).
 ## Citation
 
 See [`CITATION.cff`](CITATION.cff). Archived on Zenodo: [doi:10.5281/zenodo.24851895](https://doi.org/10.5281/zenodo.24851895)
-(all versions, with v0.1.0 at [doi:10.5281/zenodo.24851896](https://doi.org/10.5281/zenodo.24851896)).
+(all versions).
+
+The accompanying paper can be cited as follows.
+
+```bibtex
+@misc{todorov2026hexagon,
+  author       = {Todorov, Aleksandar},
+  title        = {Algebraic Independence of {Carlitz} Factorial Series and the {Carlitz} Period},
+  howpublished = {Hexagon preprint hexagon:2612.00927v1},
+  year         = {2026},
+  url          = {https://hexagonmath.org/2612.00927v1}
+}
+```
 
 ## License
 
