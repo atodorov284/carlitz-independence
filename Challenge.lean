@@ -210,7 +210,7 @@ instance instFieldΩ : Field (Ω F) := inferInstanceAs (Field (AlgebraicClosure 
 instance : Algebra (KInf F) (Ω F) := inferInstanceAs (Algebra (KInf F) (AlgebraicClosure (KInf F)))
 
 /-- `Ω = AlgebraicClosure k∞` with Mathlib's spectral norm. -/
-instance : Algebra.IsAlgebraic (KInf F) (Ω F) := by
+instance instIsAlgebraicKInfΩ : Algebra.IsAlgebraic (KInf F) (Ω F) := by
   sorry
 
 instance : IsAlgClosed (Ω F) := inferInstanceAs (IsAlgClosed (AlgebraicClosure (KInf F)))
