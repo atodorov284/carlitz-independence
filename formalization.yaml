@@ -169,7 +169,12 @@ fidelity:
 review:
   status: "agent-reviewed"
   notes: >-
-    The Lean statements and the definitions they depend on, including those of the
-    general results on factorial series, were checked against the informal proof by AI
-    agents working independently of the agents that wrote the formalization. No human
-    review independent of the author has been performed.
+    Before the first submission (5 December 2026), the statements of Theorem 3
+    (Carlitz.algebraicIndependent_expOne_H and
+    Carlitz.algebraicIndependent_expOne_fundamentalPeriod) and the definitions they
+    depend on were checked against the informal proof by Palomar's editorial review,
+    which is independent of the agents that wrote the formalization. The general results
+    added in v0.2.0 (Theorems 1, 2, 4 and 5 and Corollaries 6-9) were checked against
+    the paper on 8 December 2026 by Claude Code (Claude Opus 5.5), in a separate session
+    independent of the sessions that wrote the formalization. No human review
+    independent of the author has been performed.

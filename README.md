@@ -205,13 +205,14 @@ $\overline{k}$, and Theorem 2 then adjoins $\widetilde{\pi}$.
 The theorems are stated in $\Omega$, an algebraic closure of $k_\infty$ with the spectral norm, in
 place of $\mathbb{C}_\infty$, with
 $\widetilde{\pi} = \theta\rho/H$ where $H = \prod_{h \geq 1} (1 - \theta^{1-q^h})$. Values of
-factorial series are given by the series themselves (`HasSum`). The statements checked against
-[`Challenge.lean`](Challenge.lean) are marked ✓.
+factorial series are given by the series themselves (`HasSum`). A ✓ marks the declarations that
+Comparator checks against [`Challenge.lean`](Challenge.lean).
 
 | Result | Lean declaration | |
 |---|---|---|
 | Theorem 1 | `Carlitz.theorem_1_1_general` | ✓ |
-| Theorem 2 | `Carlitz.theorem_1_2`, `Carlitz.trdeg_period_eq_succ` | ✓ |
+| Theorem 2 | `Carlitz.theorem_1_2` | ✓ |
+| Theorem 2 (transcendence degree form) | `Carlitz.trdeg_period_eq_succ` | |
 | Theorem 3 | `Carlitz.algebraicIndependent_expOne_H`, `Carlitz.algebraicIndependent_expOne_fundamentalPeriod` | ✓ |
 | Theorem 3 (other proofs) | `Carlitz.corollary_1_4`, `Carlitz.corollary_1_4_of_main_theorems` | |
 | Theorem 4 | `Carlitz.trdeg_period_exp` | ✓ |
