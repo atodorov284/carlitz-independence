@@ -2,6 +2,7 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-lightblue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24851895.svg)](https://doi.org/10.5281/zenodo.24851895)
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-05-000044.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000044&version=2)
 
 A Lean 4 / Mathlib formalization of a general theory of algebraic independence for
 **Carlitz factorial series**, and of its consequences for the Carlitz exponential and the
@@ -12,9 +13,13 @@ field $\mathbb{F}_q$, including the case $q = 2$ left open by Denis.
 The paper describing these results is available as a preprint:
 A. Todorov, *Algebraic Independence of Carlitz Factorial Series and the Carlitz Period*,
 Hexagon preprint [hexagon:2612.00927v1](https://hexagonmath.org/2612.00927v1) (2026).
+A PDF copy is included in this repository as
+[`paper/carlitz-independence-preprint.pdf`](paper/carlitz-independence-preprint.pdf).
 
-> **Status: pre-release.** The proofs are complete and kernel-checked, with no `sorry`
-> and only the standard axioms (see [Verification](#verification)).
+> **Status: registered.** The formalization is registered in the
+> [Palomar registry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000044&version=2) as entry `PALOMAR-2026-12-05-000044`, version 2, checked at commit
+> `a0cae76`. The proofs are complete and kernel-checked, with no `sorry` and only the standard
+> axioms (see [Verification](#verification)).
 
 ## Background and motivation
 
@@ -375,7 +380,8 @@ template (CI and GitHub Pages).
 See [`CITATION.cff`](CITATION.cff). Archived on Zenodo: [doi:10.5281/zenodo.24851895](https://doi.org/10.5281/zenodo.24851895)
 (all versions).
 
-The accompanying paper can be cited as follows.
+The formalization is registered in the Palomar registry as
+[`PALOMAR-2026-12-05-000044`, version 2](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000044&version=2). The accompanying paper can be cited as follows.
 
 ```bibtex
 @misc{todorov2026hexagon,

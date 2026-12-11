@@ -34,6 +34,12 @@ All proofs are checked by the Lean kernel, with no `sorry` and only the standard
 Mathlib alone, and Lean's `lake comparator` checks that the development proves exactly these
 statements.
 
+The formalization is registered in the Palomar registry of machine-checked Lean formalizations
+as entry `PALOMAR-2026-12-05-000044`, version 2, checked at commit `a0cae76`.
+
+* Paper: Hexagon preprint [hexagon:2612.00927v1](https://hexagonmath.org/2612.00927v1)
+  ([PDF in the repository](https://github.com/atodorov284/carlitz-independence/blob/main/paper/carlitz-independence-preprint.pdf))
+* Palomar registry: [PALOMAR-2026-12-05-000044, version 2](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000044&version=2)
 * [Source code, theorem statements and reproduction instructions](https://github.com/atodorov284/carlitz-independence)
 * Archived on Zenodo: [doi:10.5281/zenodo.24851895](https://doi.org/10.5281/zenodo.24851895)
 

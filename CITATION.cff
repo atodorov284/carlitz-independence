@@ -20,12 +20,13 @@ abstract: >-
   arbitrary order. These results establish new cases of the Denis–Schanuel
   conjecture and prove its derivative strengthening for algebraic arguments,
   extending the predicted algebraic independence to derivatives of arbitrary
-  order. All results are formalized and verified in the Lean 4 proof assistant.
+  order. All results are formalized and verified in the Lean 4 proof
+  assistant, and the formalization is registered in the Palomar registry.
 authors:
   - given-names: Aleksandar
     family-names: Todorov
     orcid: "https://orcid.org/0009-0004-3669-7521"
-version: "0.2.1"
+version: "0.2.2"
 doi: "10.5281/zenodo.24851895"
 identifiers:
   - type: doi
@@ -34,7 +35,10 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24851896"
     description: "Version v0.1.0 (later versions are listed under the concept DOI)"
-date-released: "2026-12-08"
+  - type: url
+    value: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000044&version=2"
+    description: "Palomar registry entry PALOMAR-2026-12-05-000044, version 2"
+date-released: "2026-12-11"
 license: Apache-2.0
 repository-code: "https://github.com/atodorov284/carlitz-independence"
 url: "https://github.com/atodorov284/carlitz-independence"
