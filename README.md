@@ -24,14 +24,7 @@ A PDF copy is included in this repository as
 ## Background and motivation
 
 Two of the most familiar transcendental numbers are $e$ and $\pi$, whose transcendence was
-established by Hermite in 1873 and Lindemann in 1882. Despite these classical results, it
-remains unknown whether $e + \pi$ or $e\pi$ is transcendental, although at least one of them
-must be: if both were algebraic, $e$ and $\pi$ would be roots of a quadratic polynomial with
-algebraic coefficients, and would therefore be algebraic themselves.
-
-A more general open problem is whether $e$ and $\pi$ are algebraically independent over
-$\mathbb{Q}$, that is, whether $P(e, \pi) \neq 0$ for every nonzero polynomial
-$P \in \mathbb{Q}[X, Y]$. This is a special case of Schanuel's conjecture, which predicts that
+established by Hermite in 1873 and Lindemann in 1882. Their algebraic independence is a special case of Schanuel's conjecture, which predicts that
 for all $\mathbb{Q}$-linearly independent complex numbers $z_1, \ldots, z_n$,
 
 $$
@@ -90,22 +83,6 @@ general theory of algebraic independence for a class of series containing the va
 Carlitz exponential and of its coefficient hyperderivatives: a necessary and sufficient
 criterion for algebraic independence, and the relation of these values to the Carlitz period.
 For $q \geq 3$ this gives a new, independent proof of Denis's theorem.
-
-### Prior work and literature search
-
-We looked for any proof of the case $q = 2$ after Denis's 1997 papers.
-
-| Source | What it contains about $e_C(1)$ and $\widetilde{\pi}$ |
-|---|---|
-| Denis, J. Number Theory 66 (1997), read in full | $q = 2$ explicitly excluded (p. 185), and its results for $p = 2$ concern logarithms and the hypertranscendence of $\widetilde{\pi}$ |
-| Denis, Monatsh. Math. 123 (1997) | linear independence of $1$, $e_C(1)$ and a normalized period over $\mathbb{F}_2(\theta)$ |
-| Dion, Ann. Fac. Sci. Toulouse 9 (2000) | Brownawell–Waldschmidt analogue. It cites Denis 1997 among the transcendence-degree results, but has nothing on this pair for $q = 2$ |
-| Pellarin, J. Théor. Nombres Bordeaux 29 (2017), survey of the Denis–Schanuel conjecture | records the algebraic independence of $e_C(1)$ and $\widetilde{\pi}$ only for $q \geq 3$ |
-| Fernandes (2021 survey) and Maurischat, J. Number Theory (2022) (hypertranscendence of $\widetilde{\pi}$) | no result on $e_C(1)$ with $\widetilde{\pi}$ for $q = 2$ |
-| Papanikolas, Invent. Math. 171 (2008), and its Mahler-method reproof (Estienne, arXiv:2603.18832, 2026) | algebraic independence of $\widetilde{\pi}$ and Carlitz *logarithms* of algebraic points, and $e_C(1)$ is not of that form |
-| Web and arXiv searches, 29 November and 5 December 2026 | no further result |
-
-We found no proof of the case $q = 2$.
 
 ## Main results
 
@@ -310,9 +287,6 @@ argument with the period omitted (`Foundations/ExponentialTranscendence`).
 | Axioms of the main theorems (`scripts/PrintAxioms.lean`) | `propext`, `Classical.choice`, `Quot.sound` |
 | Lean module system | every source file is a `module` |
 
-The development was first checked in the authors' research environment, including
-a full replay of every declaration from an empty kernel, Mathlib included.
-
 ## Statement file
 
 [`Challenge.lean`](Challenge.lean) is a self-contained statement of the main theorems.
@@ -347,13 +321,11 @@ lake env lean scripts/PrintAxioms.lean   # prints the axioms of the main theorem
 
 ## Authorship and use of AI
 
-* **Aleksandar Todorov** ([ORCID 0009-0004-3669-7521](https://orcid.org/0009-0004-3669-7521)), together with ChatGPT (GPT-6.2), developed the mathematical proof and designed the formalization programme and directed its execution.
-* The Lean code was written by AI agents under human direction:
-  * **Claude Code** (Anthropic, Claude Opus 5.5) integrated the component lemmas
-    and wrote the assembly of the proof (`Assembly/`).
-  * **OpenAI Codex** (GPT-6.2) wrote most of the foundation and component modules.
-  * **Seaglass**, an agent run through opencode, contributed component lemmas.
-* The Lean kernel checks every proof.
+Generative AI tools were used throughout the development of this work. The initial proof idea was obtained together with ChatGPT (GPT-6.2 Sol), and the mathematical arguments and abstractions were subsequently developed by the author with its assistance. The formalization in Lean 4 was carried out predominantly by AI agents using Claude Opus 5.5, OpenAI Codex (Sol and Luna), DeepSeek V4 Flash and Seaglass through OpenCode.
+
+The mathematical arguments and the correspondence between the statements in the manuscript in natural language and their formal Lean counterparts were assessed independently on multiple occasions using Claude Opus 5.5 and GPT-6.2 Sol. The formal proofs were checked by the Lean kernel, independently checked using Claude Opus 5.5 and subsequently verified and registered in the Palomar registry.
+
+The manuscript was prepared by the author with the assistance of GPT-6.2 Sol and Claude Opus 5.5. The author reviewed and revised the manuscript and assumes full responsibility for its content.
 
 ## References
 

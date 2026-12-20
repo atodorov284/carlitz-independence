@@ -21,3 +21,6 @@ _site/
 ## Python
 __pycache__/
 *.pyc
+
+jnt/
+springer
