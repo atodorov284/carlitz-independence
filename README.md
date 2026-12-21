@@ -359,9 +359,9 @@ The formalization is registered in the Palomar registry as
 @misc{todorov2026hexagon,
   author       = {Todorov, Aleksandar},
   title        = {Algebraic Independence of {Carlitz} Factorial Series and the {Carlitz} Period},
-  howpublished = {Hexagon preprint hexagon:2612.00927v1},
+  howpublished = {Hexagon preprint hexagon:2612.00927},
   year         = {2026},
-  url          = {https://hexagonmath.org/2612.00927v1}
+  url          = {https://hexagonmath.org/2612.00927}
 }
 ```
 
