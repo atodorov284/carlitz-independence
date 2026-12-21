@@ -11,13 +11,6 @@
 *.swp
 *~
 
-## Website (Jekyll)
-website/_site/
-website/.jekyll-cache/
-website/.sass-cache/
-_site/
-.jekyll-cache/
-
 ## Python
 __pycache__/
 *.pyc
